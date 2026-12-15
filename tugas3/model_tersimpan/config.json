@@ -1,0 +1,11 @@
+{
+  "model_name": "intfloat/multilingual-e5-small",
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "use_chunks": true,
+  "chunk_words": 100,
+  "overlap": 20,
+  "jumlah_chunk": 3697,
+  "dimensi": 384,
+  "disimpan": "2026-12-14 22:37"
+}

@@ -1,0 +1,4 @@
+jenis,TF-IDF,BM25,Semantic MiniLM,Semantic E5 tanpa chunking,Semantic,Hybrid (RRF)
+umum,0.804,0.799,0.557,0.908,0.867,0.895
+pendek_spesifik,0.991,0.994,0.494,0.943,0.925,1.0
+parafrase,0.415,0.729,0.551,0.75,0.711,0.804

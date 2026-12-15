@@ -1,0 +1,44 @@
+# Tema budaya: coklat mahogany, hijau daun, dan aksen emas
+# Gambar latar dan logo ada di folder static/ (dibuat dari file .svg di folder yang sama)
+
+[server]
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#7A2E1C"               # mahogany: tombol, slider, tab aktif
+backgroundColor = "#FBF5EA"            # krem (latar kartu & grafik); latar halaman pakai gambar batik
+secondaryBackgroundColor = "#F3E7D0"   # latar input dan widget
+textColor = "#2B1A12"
+borderColor = "#E2CFAB"
+linkColor = "#7A2E1C"
+linkUnderline = false
+
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+headingFont = "'Playfair Display':https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap"
+baseRadius = "large"
+showSidebarBorder = false
+
+greenColor = "#2F6B45"
+redColor = "#B23A2A"
+blueColor = "#7A2E1C"
+orangeColor = "#C2702E"
+violetColor = "#6B3A5A"
+yellowColor = "#C08A2E"
+grayColor = "#7A6655"
+
+# Grafik: mahogany, hijau, emas, terakota, hijau muda, coklat tua
+chartCategoricalColors = ["#7A2E1C", "#2F6B45", "#C08A2E", "#C2573A", "#7FA77F", "#5A3A28"]
+
+dataframeHeaderBackgroundColor = "#F1E2C6"
+dataframeBorderColor = "#E2CFAB"
+
+[theme.sidebar]
+backgroundColor = "#3A140C"
+secondaryBackgroundColor = "#4E1E13"
+codeBackgroundColor = "#4E1E13"
+codeTextColor = "#F7EBD3"
+textColor = "#F7EBD3"
+primaryColor = "#E8CC8A"
+linkColor = "#E8CC8A"
+borderColor = "#6B2E1F"

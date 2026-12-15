@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Bobot model 449 MB, melebihi batas GitHub. Diunduh ulang dari Hugging Face
+model_tersimpan/model/
+
+# Cache embedding notebook (dibuat ulang otomatis), cache jawaban RAG
+index/emb_*.npy
+index/rag_cache.json
+
+# Laporan dikumpulkan terpisah (berisi data pribadi)
+laporan/
+
+# Materi kuliah dari dosen
+*.pptx
+RAG_Slide_ENG.pdf
+Tugas_3_Temu_Kembali_Informasi_Modern_IR.pdf
+Modern_IR_BM25_Semantic_Hybrid.ipynb

@@ -1,0 +1,14 @@
+# torch versi CPU (lebih kecil, cukup untuk laptop tanpa GPU dan Streamlit Cloud)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+pandas>=1.5
+numpy>=1.23
+Sastrawi>=1.0.1
+scikit-learn>=1.2
+matplotlib>=3.7
+sentence-transformers>=3.0
+google-genai>=1.0
+streamlit>=1.68
+altair>=5.0
+# hanya untuk membuka notebook, tidak dipakai aplikasi
+notebook>=7.0

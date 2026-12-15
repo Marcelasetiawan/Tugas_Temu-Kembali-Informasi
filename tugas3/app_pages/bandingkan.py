@@ -1,0 +1,47 @@
+import streamlit as st
+
+from src.app_utils import METODE, cari, get_engines, get_queries, tampilkan_hasil
+from src.metrics import precision_at_k
+
+engines = get_engines()
+queries = get_queries()
+
+KETIK_SENDIRI = "Ketik query sendiri"
+pilihan = [KETIK_SENDIRI] + [f"{q.qid} · {q.query} ({q.jenis})" for q in queries.itertuples()]
+
+with st.container(key="card_lavender_banding"):
+    with st.container(horizontal=True, vertical_alignment="bottom"):
+        dipilih = st.selectbox("Query uji", pilihan, index=9, key="banding_pilih")
+        top_k = st.slider("Top-k", 3, 10, 5, key="banding_topk")
+    relevan = None
+    if dipilih == KETIK_SENDIRI:
+        query = st.text_input("Query", key="banding_query",
+                              placeholder="contoh: makanan khas dari daging sapi").strip()
+    else:
+        baris = queries.iloc[pilihan.index(dipilih) - 1]
+        query = baris["query"]
+        relevan = set(baris["relevant"])
+        st.caption(f"Ground truth {baris['qid']}: {len(relevan)} dokumen relevan. "
+                   f"Kriteria: {baris['kriteria_relevansi']}")
+
+if not query:
+    st.info("Ketik query untuk membandingkan ketiga metode.", icon=":material/keyboard:")
+    st.stop()
+
+urutan = ["BM25", "Semantic", "Hybrid (RRF)"]
+semua = {label: cari(engines, query, METODE[label], top_k) for label in urutan}
+
+# berapa dokumen yang sama di ketiga metode
+id_per_metode = [{r["doc_id"] for r in semua[label]} for label in urutan]
+sama = set.intersection(*id_per_metode)
+st.caption(f"{len(sama)} dari {top_k} dokumen muncul di ketiga metode.")
+
+kolom = st.columns(3)
+for col, label in zip(kolom, urutan):
+    with col:
+        st.subheader(label)
+        if relevan is not None:
+            ids = [r["doc_id"] for r in semua[label]]
+            st.metric(f"P@{top_k}", f"{precision_at_k(ids, relevan, top_k):.2f}")
+        tampilkan_hasil(semua[label], query, METODE[label], relevan=relevan, maks_kata=30,
+                        key_prefix=METODE[label])

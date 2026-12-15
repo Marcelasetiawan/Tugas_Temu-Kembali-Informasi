@@ -1,0 +1,157 @@
+qid,query,jenis,metode,jumlah_relevan,P@5,R@5,P@10,R@10,RR,AP
+Q1,ritual pemakaman suku toraja,umum,TF-IDF,5,1.0,1.0,0.5,1.0,1.0,1.0
+Q1,ritual pemakaman suku toraja,umum,BM25,5,1.0,1.0,0.5,1.0,1.0,1.0
+Q1,ritual pemakaman suku toraja,umum,Semantic MiniLM,5,0.6,0.6,0.5,1.0,1.0,0.7117
+Q1,ritual pemakaman suku toraja,umum,Semantic E5 tanpa chunking,5,1.0,1.0,0.5,1.0,1.0,1.0
+Q1,ritual pemakaman suku toraja,umum,Semantic,5,1.0,1.0,0.5,1.0,1.0,1.0
+Q1,ritual pemakaman suku toraja,umum,Hybrid (RRF),5,1.0,1.0,0.5,1.0,1.0,1.0
+Q2,rumah adat tradisional,umum,TF-IDF,17,1.0,0.2941,1.0,0.5882,1.0,0.9812
+Q2,rumah adat tradisional,umum,BM25,17,1.0,0.2941,1.0,0.5882,1.0,0.8962
+Q2,rumah adat tradisional,umum,Semantic MiniLM,17,0.6,0.1765,0.8,0.4706,1.0,0.6699
+Q2,rumah adat tradisional,umum,Semantic E5 tanpa chunking,17,1.0,0.2941,1.0,0.5882,1.0,0.9903
+Q2,rumah adat tradisional,umum,Semantic,17,1.0,0.2941,1.0,0.5882,1.0,0.9284
+Q2,rumah adat tradisional,umum,Hybrid (RRF),17,1.0,0.2941,1.0,0.5882,1.0,0.96
+Q3,kain batik dan motifnya,umum,TF-IDF,12,1.0,0.4167,1.0,0.8333,1.0,1.0
+Q3,kain batik dan motifnya,umum,BM25,12,1.0,0.4167,0.9,0.75,1.0,0.9488
+Q3,kain batik dan motifnya,umum,Semantic MiniLM,12,0.8,0.3333,0.8,0.6667,1.0,0.796
+Q3,kain batik dan motifnya,umum,Semantic E5 tanpa chunking,12,0.8,0.3333,0.8,0.6667,1.0,0.7681
+Q3,kain batik dan motifnya,umum,Semantic,12,0.6,0.25,0.5,0.4167,0.5,0.5714
+Q3,kain batik dan motifnya,umum,Hybrid (RRF),12,1.0,0.4167,0.8,0.6667,1.0,0.8946
+Q4,pertunjukan wayang,umum,TF-IDF,9,1.0,0.5556,0.9,1.0,1.0,1.0
+Q4,pertunjukan wayang,umum,BM25,9,1.0,0.5556,0.9,1.0,1.0,1.0
+Q4,pertunjukan wayang,umum,Semantic MiniLM,9,0.6,0.3333,0.3,0.3333,0.3333,0.2532
+Q4,pertunjukan wayang,umum,Semantic E5 tanpa chunking,9,1.0,0.5556,0.9,1.0,1.0,1.0
+Q4,pertunjukan wayang,umum,Semantic,9,1.0,0.5556,0.8,0.8889,1.0,0.946
+Q4,pertunjukan wayang,umum,Hybrid (RRF),9,1.0,0.5556,0.9,1.0,1.0,1.0
+Q5,cerita rakyat papua,umum,TF-IDF,3,0.0,0.0,0.0,0.0,0.0909,0.098
+Q5,cerita rakyat papua,umum,BM25,3,0.2,0.3333,0.3,1.0,1.0,0.5556
+Q5,cerita rakyat papua,umum,Semantic MiniLM,3,0.6,1.0,0.3,1.0,1.0,0.9167
+Q5,cerita rakyat papua,umum,Semantic E5 tanpa chunking,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q5,cerita rakyat papua,umum,Semantic,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q5,cerita rakyat papua,umum,Hybrid (RRF),3,0.6,1.0,0.3,1.0,1.0,1.0
+Q6,kain tenun tradisional,umum,TF-IDF,17,1.0,0.2941,1.0,0.5882,1.0,0.9544
+Q6,kain tenun tradisional,umum,BM25,17,1.0,0.2941,0.9,0.5294,1.0,0.8774
+Q6,kain tenun tradisional,umum,Semantic MiniLM,17,1.0,0.2941,0.8,0.4706,1.0,0.7008
+Q6,kain tenun tradisional,umum,Semantic E5 tanpa chunking,17,1.0,0.2941,0.8,0.4706,1.0,0.8727
+Q6,kain tenun tradisional,umum,Semantic,17,1.0,0.2941,0.8,0.4706,1.0,0.7642
+Q6,kain tenun tradisional,umum,Hybrid (RRF),17,1.0,0.2941,0.9,0.5294,1.0,0.8826
+Q7,tari tradisional bali,umum,TF-IDF,12,1.0,0.4167,0.8,0.6667,1.0,0.8211
+Q7,tari tradisional bali,umum,BM25,12,0.6,0.25,0.8,0.6667,1.0,0.7189
+Q7,tari tradisional bali,umum,Semantic MiniLM,12,0.8,0.3333,0.5,0.4167,1.0,0.4283
+Q7,tari tradisional bali,umum,Semantic E5 tanpa chunking,12,0.8,0.3333,0.7,0.5833,1.0,0.6643
+Q7,tari tradisional bali,umum,Semantic,12,1.0,0.4167,0.8,0.6667,1.0,0.7983
+Q7,tari tradisional bali,umum,Hybrid (RRF),12,1.0,0.4167,0.9,0.75,1.0,0.9113
+Q8,pakaian adat,umum,TF-IDF,7,0.8,0.5714,0.6,0.8571,1.0,0.8393
+Q8,pakaian adat,umum,BM25,7,1.0,0.7143,0.7,1.0,1.0,0.9821
+Q8,pakaian adat,umum,Semantic MiniLM,7,0.4,0.2857,0.3,0.4286,1.0,0.3664
+Q8,pakaian adat,umum,Semantic E5 tanpa chunking,7,1.0,0.7143,0.6,0.8571,1.0,0.8988
+Q8,pakaian adat,umum,Semantic,7,1.0,0.7143,0.7,1.0,1.0,0.9683
+Q8,pakaian adat,umum,Hybrid (RRF),7,1.0,0.7143,0.7,1.0,1.0,1.0
+Q9,upacara pernikahan adat,umum,TF-IDF,5,0.6,0.6,0.3,0.6,0.5,0.4399
+Q9,upacara pernikahan adat,umum,BM25,5,0.0,0.0,0.0,0.0,0.0714,0.1073
+Q9,upacara pernikahan adat,umum,Semantic MiniLM,5,0.4,0.4,0.3,0.6,1.0,0.5437
+Q9,upacara pernikahan adat,umum,Semantic E5 tanpa chunking,5,1.0,1.0,0.5,1.0,1.0,1.0
+Q9,upacara pernikahan adat,umum,Semantic,5,0.6,0.6,0.4,0.8,1.0,0.8103
+Q9,upacara pernikahan adat,umum,Hybrid (RRF),5,0.4,0.4,0.3,0.6,0.3333,0.3299
+Q10,senjata tradisional,umum,TF-IDF,11,0.8,0.3636,0.7,0.6364,1.0,0.8286
+Q10,senjata tradisional,umum,BM25,11,1.0,0.4545,0.9,0.8182,1.0,0.8996
+Q10,senjata tradisional,umum,Semantic MiniLM,11,0.8,0.3636,0.7,0.6364,1.0,0.7317
+Q10,senjata tradisional,umum,Semantic E5 tanpa chunking,11,1.0,0.4545,0.9,0.8182,1.0,0.9238
+Q10,senjata tradisional,umum,Semantic,11,1.0,0.4545,0.9,0.8182,1.0,0.9283
+Q10,senjata tradisional,umum,Hybrid (RRF),11,1.0,0.4545,0.9,0.8182,1.0,0.9675
+Q11,tari topeng,umum,TF-IDF,11,1.0,0.4545,1.0,0.9091,1.0,0.9924
+Q11,tari topeng,umum,BM25,11,1.0,0.4545,0.9,0.8182,1.0,0.9842
+Q11,tari topeng,umum,Semantic MiniLM,11,0.6,0.2727,0.3,0.2727,1.0,0.2519
+Q11,tari topeng,umum,Semantic E5 tanpa chunking,11,1.0,0.4545,0.7,0.6364,1.0,0.8551
+Q11,tari topeng,umum,Semantic,11,1.0,0.4545,0.8,0.7273,1.0,0.8319
+Q11,tari topeng,umum,Hybrid (RRF),11,1.0,0.4545,1.0,0.9091,1.0,0.9526
+Q12,permainan tradisional anak,umum,TF-IDF,10,0.8,0.4,0.7,0.7,1.0,0.689
+Q12,permainan tradisional anak,umum,BM25,10,0.8,0.4,0.5,0.5,1.0,0.6219
+Q12,permainan tradisional anak,umum,Semantic MiniLM,10,0.4,0.2,0.3,0.3,1.0,0.3129
+Q12,permainan tradisional anak,umum,Semantic E5 tanpa chunking,10,1.0,0.5,0.8,0.8,1.0,0.9175
+Q12,permainan tradisional anak,umum,Semantic,10,1.0,0.5,0.8,0.8,1.0,0.8553
+Q12,permainan tradisional anak,umum,Hybrid (RRF),10,0.8,0.4,0.7,0.7,1.0,0.8412
+Q13,angklung,pendek_spesifik,TF-IDF,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q13,angklung,pendek_spesifik,BM25,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q13,angklung,pendek_spesifik,Semantic MiniLM,3,0.0,0.0,0.0,0.0,0.0,0.0
+Q13,angklung,pendek_spesifik,Semantic E5 tanpa chunking,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q13,angklung,pendek_spesifik,Semantic,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q13,angklung,pendek_spesifik,Hybrid (RRF),3,0.6,1.0,0.3,1.0,1.0,1.0
+Q14,reog,pendek_spesifik,TF-IDF,4,0.8,1.0,0.4,1.0,1.0,1.0
+Q14,reog,pendek_spesifik,BM25,4,0.8,1.0,0.4,1.0,1.0,1.0
+Q14,reog,pendek_spesifik,Semantic MiniLM,4,0.8,1.0,0.4,1.0,1.0,1.0
+Q14,reog,pendek_spesifik,Semantic E5 tanpa chunking,4,0.8,1.0,0.4,1.0,1.0,1.0
+Q14,reog,pendek_spesifik,Semantic,4,0.8,1.0,0.4,1.0,1.0,0.95
+Q14,reog,pendek_spesifik,Hybrid (RRF),4,0.8,1.0,0.4,1.0,1.0,1.0
+Q15,gamelan,pendek_spesifik,TF-IDF,7,1.0,0.7143,0.7,1.0,1.0,0.9571
+Q15,gamelan,pendek_spesifik,BM25,7,1.0,0.7143,0.7,1.0,1.0,0.9821
+Q15,gamelan,pendek_spesifik,Semantic MiniLM,7,0.6,0.4286,0.5,0.7143,1.0,0.6667
+Q15,gamelan,pendek_spesifik,Semantic E5 tanpa chunking,7,1.0,0.7143,0.7,1.0,1.0,0.9571
+Q15,gamelan,pendek_spesifik,Semantic,7,0.8,0.5714,0.7,1.0,1.0,0.869
+Q15,gamelan,pendek_spesifik,Hybrid (RRF),7,1.0,0.7143,0.7,1.0,1.0,1.0
+Q16,calung,pendek_spesifik,TF-IDF,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q16,calung,pendek_spesifik,BM25,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q16,calung,pendek_spesifik,Semantic MiniLM,3,0.6,1.0,0.3,1.0,1.0,0.9167
+Q16,calung,pendek_spesifik,Semantic E5 tanpa chunking,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q16,calung,pendek_spesifik,Semantic,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q16,calung,pendek_spesifik,Hybrid (RRF),3,0.6,1.0,0.3,1.0,1.0,1.0
+Q17,gelung,pendek_spesifik,TF-IDF,11,1.0,0.4545,1.0,0.9091,1.0,0.986
+Q17,gelung,pendek_spesifik,BM25,11,1.0,0.4545,0.9,0.8182,1.0,0.9842
+Q17,gelung,pendek_spesifik,Semantic MiniLM,11,0.6,0.2727,0.5,0.4545,0.5,0.3425
+Q17,gelung,pendek_spesifik,Semantic E5 tanpa chunking,11,0.8,0.3636,0.7,0.6364,1.0,0.6992
+Q17,gelung,pendek_spesifik,Semantic,11,1.0,0.4545,0.6,0.5455,1.0,0.7339
+Q17,gelung,pendek_spesifik,Hybrid (RRF),11,1.0,0.4545,1.0,0.9091,1.0,1.0
+Q18,ondel ondel,pendek_spesifik,TF-IDF,2,0.4,1.0,0.2,1.0,1.0,1.0
+Q18,ondel ondel,pendek_spesifik,BM25,2,0.4,1.0,0.2,1.0,1.0,1.0
+Q18,ondel ondel,pendek_spesifik,Semantic MiniLM,2,0.0,0.0,0.0,0.0,0.0435,0.0376
+Q18,ondel ondel,pendek_spesifik,Semantic E5 tanpa chunking,2,0.4,1.0,0.2,1.0,1.0,1.0
+Q18,ondel ondel,pendek_spesifik,Semantic,2,0.4,1.0,0.2,1.0,1.0,1.0
+Q18,ondel ondel,pendek_spesifik,Hybrid (RRF),2,0.4,1.0,0.2,1.0,1.0,1.0
+Q19,tradisi mengantar orang meninggal di Sulawesi Selatan,parafrase,TF-IDF,5,0.2,0.2,0.3,0.6,0.2,0.2461
+Q19,tradisi mengantar orang meninggal di Sulawesi Selatan,parafrase,BM25,5,0.8,0.8,0.5,1.0,1.0,0.9029
+Q19,tradisi mengantar orang meninggal di Sulawesi Selatan,parafrase,Semantic MiniLM,5,0.4,0.4,0.3,0.6,0.5,0.364
+Q19,tradisi mengantar orang meninggal di Sulawesi Selatan,parafrase,Semantic E5 tanpa chunking,5,0.6,0.6,0.4,0.8,1.0,0.731
+Q19,tradisi mengantar orang meninggal di Sulawesi Selatan,parafrase,Semantic,5,0.4,0.4,0.5,1.0,1.0,0.6639
+Q19,tradisi mengantar orang meninggal di Sulawesi Selatan,parafrase,Hybrid (RRF),5,0.6,0.6,0.5,1.0,1.0,0.8762
+Q20,baju tradisional yang dikenakan suku-suku di Indonesia,parafrase,TF-IDF,7,0.4,0.2857,0.4,0.5714,1.0,0.4605
+Q20,baju tradisional yang dikenakan suku-suku di Indonesia,parafrase,BM25,7,0.4,0.2857,0.4,0.5714,1.0,0.4861
+Q20,baju tradisional yang dikenakan suku-suku di Indonesia,parafrase,Semantic MiniLM,7,0.2,0.1429,0.3,0.4286,1.0,0.315
+Q20,baju tradisional yang dikenakan suku-suku di Indonesia,parafrase,Semantic E5 tanpa chunking,7,0.6,0.4286,0.3,0.4286,1.0,0.6328
+Q20,baju tradisional yang dikenakan suku-suku di Indonesia,parafrase,Semantic,7,0.6,0.4286,0.5,0.7143,1.0,0.5996
+Q20,baju tradisional yang dikenakan suku-suku di Indonesia,parafrase,Hybrid (RRF),7,0.6,0.4286,0.5,0.7143,1.0,0.6666
+Q21,kisah legenda dari tanah Papua,parafrase,TF-IDF,3,0.0,0.0,0.0,0.0,0.0556,0.0751
+Q21,kisah legenda dari tanah Papua,parafrase,BM25,3,0.6,1.0,0.3,1.0,1.0,0.7
+Q21,kisah legenda dari tanah Papua,parafrase,Semantic MiniLM,3,0.6,1.0,0.3,1.0,1.0,0.7556
+Q21,kisah legenda dari tanah Papua,parafrase,Semantic E5 tanpa chunking,3,0.6,1.0,0.3,1.0,1.0,0.8667
+Q21,kisah legenda dari tanah Papua,parafrase,Semantic,3,0.6,1.0,0.3,1.0,1.0,1.0
+Q21,kisah legenda dari tanah Papua,parafrase,Hybrid (RRF),3,0.6,1.0,0.3,1.0,1.0,1.0
+Q22,alat musik dari bambu yang dimainkan dengan digoyangkan,parafrase,TF-IDF,3,0.4,0.6667,0.2,0.6667,0.3333,0.2917
+Q22,alat musik dari bambu yang dimainkan dengan digoyangkan,parafrase,BM25,3,0.4,0.6667,0.2,0.6667,1.0,0.6855
+Q22,alat musik dari bambu yang dimainkan dengan digoyangkan,parafrase,Semantic MiniLM,3,0.4,0.6667,0.2,0.6667,0.5,0.3123
+Q22,alat musik dari bambu yang dimainkan dengan digoyangkan,parafrase,Semantic E5 tanpa chunking,3,0.2,0.3333,0.2,0.6667,1.0,0.4911
+Q22,alat musik dari bambu yang dimainkan dengan digoyangkan,parafrase,Semantic,3,0.4,0.6667,0.2,0.6667,0.3333,0.2657
+Q22,alat musik dari bambu yang dimainkan dengan digoyangkan,parafrase,Hybrid (RRF),3,0.4,0.6667,0.2,0.6667,1.0,0.5764
+Q23,boneka raksasa khas Betawi,parafrase,TF-IDF,2,0.2,0.5,0.2,1.0,0.25,0.2361
+Q23,boneka raksasa khas Betawi,parafrase,BM25,2,0.4,1.0,0.2,1.0,1.0,1.0
+Q23,boneka raksasa khas Betawi,parafrase,Semantic MiniLM,2,0.4,1.0,0.2,1.0,0.3333,0.3667
+Q23,boneka raksasa khas Betawi,parafrase,Semantic E5 tanpa chunking,2,0.4,1.0,0.2,1.0,0.5,0.5833
+Q23,boneka raksasa khas Betawi,parafrase,Semantic,2,0.4,1.0,0.2,1.0,1.0,0.75
+Q23,boneka raksasa khas Betawi,parafrase,Hybrid (RRF),2,0.4,1.0,0.2,1.0,1.0,1.0
+Q24,prosesi perkawinan menurut adat daerah,parafrase,TF-IDF,5,0.2,0.2,0.3,0.6,1.0,0.3544
+Q24,prosesi perkawinan menurut adat daerah,parafrase,BM25,5,0.4,0.4,0.3,0.6,1.0,0.4221
+Q24,prosesi perkawinan menurut adat daerah,parafrase,Semantic MiniLM,5,0.6,0.6,0.4,0.8,1.0,0.6522
+Q24,prosesi perkawinan menurut adat daerah,parafrase,Semantic E5 tanpa chunking,5,0.8,0.8,0.5,1.0,1.0,0.925
+Q24,prosesi perkawinan menurut adat daerah,parafrase,Semantic,5,0.6,0.6,0.4,0.8,1.0,0.7714
+Q24,prosesi perkawinan menurut adat daerah,parafrase,Hybrid (RRF),5,0.4,0.4,0.4,0.8,1.0,0.6238
+Q25,senjata tajam warisan leluhur,parafrase,TF-IDF,11,0.8,0.3636,0.7,0.6364,1.0,0.7245
+Q25,senjata tajam warisan leluhur,parafrase,BM25,11,0.8,0.3636,0.7,0.6364,1.0,0.6821
+Q25,senjata tajam warisan leluhur,parafrase,Semantic MiniLM,11,1.0,0.4545,0.7,0.6364,1.0,0.7519
+Q25,senjata tajam warisan leluhur,parafrase,Semantic E5 tanpa chunking,11,0.8,0.3636,0.7,0.6364,1.0,0.7926
+Q25,senjata tajam warisan leluhur,parafrase,Semantic,11,1.0,0.4545,0.6,0.5455,1.0,0.6752
+Q25,senjata tajam warisan leluhur,parafrase,Hybrid (RRF),11,0.8,0.3636,0.7,0.6364,1.0,0.7205
+Q26,sanggul rambut tradisional perempuan,parafrase,TF-IDF,11,1.0,0.4545,0.8,0.7273,1.0,0.9333
+Q26,sanggul rambut tradisional perempuan,parafrase,BM25,11,1.0,0.4545,0.9,0.8182,1.0,0.9542
+Q26,sanggul rambut tradisional perempuan,parafrase,Semantic MiniLM,11,1.0,0.4545,0.9,0.8182,1.0,0.8904
+Q26,sanggul rambut tradisional perempuan,parafrase,Semantic E5 tanpa chunking,11,1.0,0.4545,1.0,0.9091,1.0,0.9758
+Q26,sanggul rambut tradisional perempuan,parafrase,Semantic,11,1.0,0.4545,0.9,0.8182,1.0,0.9654
+Q26,sanggul rambut tradisional perempuan,parafrase,Hybrid (RRF),11,1.0,0.4545,0.9,0.8182,1.0,0.9675
