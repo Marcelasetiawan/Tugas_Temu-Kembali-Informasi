@@ -4,7 +4,7 @@ Repository ini berisi Tugas 1 sampai Tugas 3 mata kuliah Temu Kembali Informasi.
 
 | Tugas | Topik | Hasil | Lokasi |
 |---|---|---|---|
-| Tugas 1 | Crawling data | Dataset 516 artikel budaya | `data/dataset_crawling_ir.csv` |
+| Tugas 1 | Crawling data | Notebook crawling dan dataset 516 artikel budaya | folder `tugas1/` |
 | Tugas 2 | Mesin pencari klasik | TF-IDF + cosine, BM25, Boolean retrieval, CLI, dan dashboard | folder utama repository |
 | Tugas 3 | Semantic Search dan Hybrid Search | Embedding e5-small, Hybrid RRF, evaluasi 26 query, dashboard Pustaka Budaya | folder `tugas3/` |
 
@@ -31,6 +31,15 @@ Seed URL (halaman kategori + paginasi) → Crawling (ekstraksi link artikel) →
 - Hasil: 518 artikel mentah, menjadi 516 dokumen bersih (kesenian 339, tradisi 177), rata-rata sekitar 550 kata per dokumen.
 
 Kolom dataset: `doc_id`, `title`, `url`, `content`, `crawl_date`, `kategori`, `tanggal_update`, `jumlah_kata`.
+
+```
+tugas1/
+├── Crawling_Budaya_IndonesiaKaya.ipynb      notebook crawling dan cleaning
+├── dataset_budaya_indonesiakaya_raw.csv     hasil crawling mentah (518 artikel)
+└── dataset_budaya_indonesiakaya_ir.csv      hasil cleaning (516 dokumen)
+```
+
+Dataset bersih yang sama dipakai Tugas 2 dan Tugas 3 dengan nama `dataset_crawling_ir.csv`. Untuk menjalankan ulang, buka notebook lalu Run All. Library yang dipakai: requests, beautifulsoup4, pandas.
 
 ---
 
