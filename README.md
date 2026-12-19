@@ -8,6 +8,8 @@ Repository ini berisi Tugas 1 sampai Tugas 3 mata kuliah Temu Kembali Informasi.
 | Tugas 2 | Mesin pencari klasik | TF-IDF + cosine, BM25, Boolean retrieval, CLI, dan dashboard | folder utama repository |
 | Tugas 3 | Semantic Search dan Hybrid Search | Embedding e5-small, Hybrid RRF, evaluasi 26 query, dashboard Pustaka Budaya | folder `tugas3/` |
 
+Aplikasi Tugas 3 bisa dicoba langsung secara online di https://pustaka-budaya-tki.streamlit.app/
+
 ## Daftar isi
 
 1. [Tugas 1: Crawling Data](#tugas-1-crawling-data)
@@ -305,6 +307,10 @@ Contoh Boolean retrieval (halaman **Boolean retrieval** di dashboard, notebook, 
 
 Lanjutan Tugas 2. Selain BM25, pencarian sekarang memakai embedding dari model `intfloat/multilingual-e5-small`, lalu peringkat keduanya digabung dengan Reciprocal Rank Fusion (RRF). Semua file Tugas 3 ada di folder `tugas3/`. Aplikasinya bernama Pustaka Budaya.
 
+Link aplikasi online: https://pustaka-budaya-tki.streamlit.app/
+
+Aplikasi di-deploy di Streamlit Community Cloud. Kalau lama tidak dibuka, aplikasi akan tidur dan perlu dibangunkan dengan tombol "Yes, get this app back up". Pembukaan pertama juga agak lama karena model embedding diunduh dulu.
+
 ![Dashboard Tugas 3](tugas3/docs/gambar/dashboard.jpg)
 
 ### Cara kerja singkat
@@ -472,7 +478,7 @@ streamlit run app.py
 
 Browser akan terbuka di http://localhost:8501.
 
-**Deploy ke Streamlit Community Cloud.**
+**Deploy ke Streamlit Community Cloud.** Versi online sudah jalan di https://pustaka-budaya-tki.streamlit.app/ dengan langkah berikut:
 
 1. Buka https://share.streamlit.io dan masuk dengan akun GitHub yang punya akses ke repository ini.
 2. Pilih Create app, lalu isi repository, branch `main`, dan main file path `tugas3/app.py`.
