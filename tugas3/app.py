@@ -59,11 +59,6 @@ MENU = {
         ("Cara kerja Hybrid", "app_pages/rrf.py", ":material/merge:",
          "Hitungan Reciprocal Rank Fusion untuk setiap dokumen",
          None),
-        ("Tanya jawab (RAG)", "app_pages/tanya.py", ":material/forum:",
-         "Jawaban disusun oleh Gemini dari dokumen hasil Hybrid Search",
-         "Halaman ini butuh API key Gemini (gratis dari Google AI Studio). Key hanya dipakai "
-         "selama halaman dibuka dan tidak disimpan ke file. Jawaban yang sudah pernah dibuat "
-         "disimpan di index/rag_cache.json supaya kuota tidak cepat habis."),
     ],
     "Analisis": [
         ("Evaluasi", "app_pages/evaluasi.py", ":material/analytics:",

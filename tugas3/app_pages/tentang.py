@@ -4,7 +4,6 @@ from importlib.metadata import PackageNotFoundError, version
 import pandas as pd
 import streamlit as st
 
-from src import rag
 from src.app_utils import get_engines
 from src.ui import card_title
 
@@ -48,14 +47,12 @@ with kanan:
             ("Preprocessing BM25", "case folding, hapus stopword, stemming Sastrawi"),
             ("Hybrid", f"Reciprocal Rank Fusion, k = {engines.hybrid.k}"),
             ("Kedalaman RRF", f"{engines.hybrid.depth} dokumen teratas dari tiap metode"),
-            ("RAG", f"{rag.TOP_K_KONTEKS} dokumen konteks, maks {rag.MAKS_KATA_PER_DOKUMEN} kata per dokumen, "
-                    f"{rag.GEMINI_MODEL}"),
         ], columns=["Bagian", "Isi"]).set_index("Bagian"))
 
 with st.container(key="card_mint_versi"):
     card_title("Versi library")
     libs = ["sentence-transformers", "transformers", "torch", "numpy", "pandas", "Sastrawi",
-            "streamlit", "google-genai"]
+            "streamlit"]
     st.table(pd.DataFrame({"library": ["python"] + libs,
                            "versi": [platform.python_version()] + [versi(n) for n in libs]}).set_index("library"))
 
@@ -67,7 +64,5 @@ with st.container(key="card_rose_batasan"):
         "- Embedding dokumen dihitung sekali oleh notebook dan disimpan di folder model_tersimpan/. "
         "Kalau dataset berubah, notebook bagian 9.1 perlu dijalankan lagi supaya model dan embedding ikut diperbarui.\n"
         "- Ground truth untuk query parafrase (Q19 sampai Q26) diambil dari query Tugas 2 yang topiknya "
-        "sama, jadi bisa saja ada dokumen relevan yang belum tercatat.\n"
-        "- Jawaban RAG bergantung pada 4 dokumen yang ditemukan. Kalau dokumennya kurang tepat, "
-        "jawabannya juga bisa kurang tepat."
+        "sama, jadi bisa saja ada dokumen relevan yang belum tercatat."
     )

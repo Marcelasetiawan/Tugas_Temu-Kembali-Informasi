@@ -99,7 +99,6 @@ with st.container(key="card_peta_menu"):
         ("app_pages/cari.py", ":material/search:", "Cari dokumen", "Prototipe pencarian Top-k"),
         ("app_pages/bandingkan.py", ":material/compare_arrows:", "Bandingkan metode", "BM25, Semantic, Hybrid berdampingan"),
         ("app_pages/rrf.py", ":material/merge:", "Cara kerja Hybrid", "Hitungan RRF langkah demi langkah"),
-        ("app_pages/tanya.py", ":material/forum:", "Tanya jawab (RAG)", "Jawaban Gemini dari dokumen hasil pencarian"),
         ("app_pages/evaluasi.py", ":material/analytics:", "Evaluasi", "P@K, R@K, MRR, MAP semua metode"),
         ("app_pages/analisis.py", ":material/query_stats:", "Analisis per query", "Query yang hasilnya paling berbeda"),
     ]
