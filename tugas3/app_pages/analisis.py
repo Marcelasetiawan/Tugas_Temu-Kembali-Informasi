@@ -16,7 +16,7 @@ with st.container(key="card_heat"):
     heat = alt.Chart(data).mark_rect(cornerRadius=2).encode(
         x=alt.X("metode:N", sort=pilih, title=None, axis=alt.Axis(labelAngle=0, orient="top")),
         y=alt.Y("qid:N", sort=list(dict.fromkeys(per_query["qid"])), title=None),
-        color=alt.Color("AP:Q", scale=alt.Scale(domain=[0, 1], range=["#F6ECDA", EMAS, MAHONI]),
+        color=alt.Color("AP:Q", scale=alt.Scale(domain=[0, 1], range=["#FFF1D6", EMAS, MAHONI]),
                         legend=alt.Legend(orient="bottom", title="AP")),
         tooltip=["qid", "query", "jenis", "metode", alt.Tooltip("AP:Q", format=".3f")])
     teks = heat.mark_text(fontSize=10).encode(

@@ -4,7 +4,7 @@ import altair as alt
 import streamlit as st
 
 from src.app_utils import CONTOH_QUERY, get_engines, get_eval_files, get_queries
-from src.ui import (HIJAU, MAHONI, TEKS, card_title, fmt_angka, hero, kpi_cards, steps_row,
+from src.ui import (EMAS, HIJAU, MAHONI, TEKS, UNGU, card_title, fmt_angka, hero, kpi_cards, steps_row,
                     transparent)
 
 engines = get_engines()
@@ -21,8 +21,9 @@ kategori = df["kategori"].value_counts()
 
 hero("SEMANTIC · HYBRID SEARCH · BUDAYA INDONESIA",
      "Menelusuri <em>kekayaan budaya</em> Indonesia lewat <em>makna</em>, bukan sekadar kata",
-     f"Lanjutan Tugas 2. Selain BM25, pencarian sekarang memakai embedding dari model {nama_model} "
-     "yang sudah disimpan, lalu peringkat keduanya digabung dengan Reciprocal Rank Fusion.",
+     f"Cari artikel tradisi dan kesenian dengan kalimat bebas. Selain mencocokkan kata dengan BM25, "
+     f"sistem juga memahami maksud query lewat embedding {nama_model}, lalu keduanya digabung "
+     "dengan Reciprocal Rank Fusion.",
      [(len(df), "artikel tradisi dan kesenian"),
       (len(queries), "query uji dengan ground truth"),
       (f"{r.loc[terbaik, 'MAP']:.3f}", f"MAP tertinggi ({terbaik})")])
@@ -32,11 +33,11 @@ kpi_cards([
     {"label": "Jumlah dokumen", "value": len(df), "icon": "file", "color": MAHONI, "pct": 100,
      "sub": " · ".join(f"{k} {v}" for k, v in kategori.items())},
     {"label": "Chunk di model tersimpan", "value": fmt_angka(cfg["jumlah_chunk"]), "icon": "layers",
-     "color": MAHONI, "pct": 100,
+     "color": HIJAU, "pct": 100,
      "sub": f"{cfg['chunk_words']} kata per chunk, overlap {cfg['overlap']}"},
-    {"label": "Dimensi vektor", "value": cfg["dimensi"], "icon": "hash", "color": MAHONI, "pct": 100,
+    {"label": "Dimensi vektor", "value": cfg["dimensi"], "icon": "hash", "color": EMAS, "pct": 100,
      "sub": f"matriks embedding {sem.embeddings.shape[0]} x {sem.embeddings.shape[1]}"},
-    {"label": "Query uji", "value": len(queries), "icon": "target", "color": MAHONI, "pct": 100,
+    {"label": "Query uji", "value": len(queries), "icon": "target", "color": UNGU, "pct": 100,
      "sub": " · ".join(f"{k} {v}" for k, v in queries["jenis"].value_counts().items())},
 ])
 
@@ -62,7 +63,7 @@ with st.container(key="card_alur"):
         ("Cosine similarity", f"Vektor query dibandingkan dengan {fmt_angka(cfg['jumlah_chunk'])} vektor "
                               "chunk di embeddings.npy."),
         ("BM25", f"Query juga dicari dengan BM25 (k1 = {engines.classical.bm25.k1}, "
-                 f"b = {engines.classical.bm25.b}) dari Tugas 2."),
+                 f"b = {engines.classical.bm25.b}) untuk mencocokkan kata."),
         ("RRF", f"Peringkat BM25 dan Semantic digabung dengan Reciprocal Rank Fusion, "
                 f"k = {engines.hybrid.k}."),
     ])
@@ -90,7 +91,7 @@ with kanan:
         st.page_link("app_pages/cari.py", label="Buka halaman Cari dokumen", icon=":material/arrow_forward:")
 
 with st.container(key="card_peta_menu"):
-    card_title("Isi aplikasi", "Urutan menu mengikuti tahapan di perintah Tugas 3")
+    card_title("Isi aplikasi", "Urutan menu dari data sampai evaluasi")
     menu = [
         ("app_pages/dataset.py", ":material/database:", "Dataset", "Struktur data, pembersihan, dan daftar dokumen"),
         ("app_pages/query_uji.py", ":material/fact_check:", "Query dan ground truth", "Query uji, kriteria, dan dokumen relevan"),

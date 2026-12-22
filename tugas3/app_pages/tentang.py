@@ -42,7 +42,7 @@ with kanan:
     with st.container(key="card_peach_param", height="stretch"):
         card_title("Parameter metode lain")
         st.table(pd.DataFrame([
-            ("BM25", f"k1 = {bm25.k1} dan b = {bm25.b} (sama dengan Tugas 2)"),
+            ("BM25", f"k1 = {bm25.k1} dan b = {bm25.b}"),
             ("TF-IDF", "idf = log10(N/df), cosine similarity"),
             ("Preprocessing BM25", "case folding, hapus stopword, stemming Sastrawi"),
             ("Hybrid", f"Reciprocal Rank Fusion, k = {engines.hybrid.k}"),
@@ -63,6 +63,6 @@ with st.container(key="card_rose_batasan"):
         "posisinya dekat dengan vektor query.\n"
         "- Embedding dokumen dihitung sekali oleh notebook dan disimpan di folder model_tersimpan/. "
         "Kalau dataset berubah, notebook bagian 9.1 perlu dijalankan lagi supaya model dan embedding ikut diperbarui.\n"
-        "- Ground truth untuk query parafrase (Q19 sampai Q26) diambil dari query Tugas 2 yang topiknya "
+        "- Ground truth untuk query parafrase (Q19 sampai Q26) diambil dari query asal yang topiknya "
         "sama, jadi bisa saja ada dokumen relevan yang belum tercatat."
     )

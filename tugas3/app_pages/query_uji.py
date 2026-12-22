@@ -23,7 +23,9 @@ with kiri:
 with kanan:
     with st.container(key="card_sumber_q", height="stretch"):
         card_title("Sumber ground truth")
-        sumber = queries["sumber_ground_truth"].value_counts().rename_axis("sumber").reset_index(name="jumlah query")
+        sumber = (queries["sumber_ground_truth"].str.replace("Tugas 2 (penilaian manual)", "Penilaian manual",
+                                                             regex=False)
+                  .value_counts()).rename_axis("sumber").reset_index(name="jumlah query")
         st.dataframe(sumber, hide_index=True, width="stretch")
         st.caption("Query dan ground truth yang sama dipakai untuk semua metode, supaya perbandingannya adil.")
 

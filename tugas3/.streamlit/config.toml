@@ -1,44 +1,45 @@
-# Tema budaya: coklat mahogany, hijau daun, dan aksen emas
-# Gambar latar dan logo ada di folder static/ (dibuat dari file .svg di folder yang sama)
+# Tema budaya yang ceria: terakota (warna batik), toska, kunyit, dan krem
+# Garis tepi coklat tua tebal dan bayangan padat diatur di src/ui.py
 
 [server]
 enableStaticServing = true
 
 [theme]
 base = "light"
-primaryColor = "#7A2E1C"               # mahogany: tombol, slider, tab aktif
-backgroundColor = "#FBF5EA"            # krem (latar kartu & grafik); latar halaman pakai gambar batik
-secondaryBackgroundColor = "#F3E7D0"   # latar input dan widget
-textColor = "#2B1A12"
-borderColor = "#E2CFAB"
-linkColor = "#7A2E1C"
+primaryColor = "#C8492D"               # terakota: tombol, slider, tab aktif
+backgroundColor = "#FFF6E6"            # krem
+secondaryBackgroundColor = "#FFEBC8"   # latar input dan widget
+textColor = "#2E1D14"
+borderColor = "#2E1D14"
+linkColor = "#C8492D"
 linkUnderline = false
 
-font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-headingFont = "'Playfair Display':https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap"
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+headingFont = "Fredoka:https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap"
 baseRadius = "large"
 showSidebarBorder = false
 
-greenColor = "#2F6B45"
-redColor = "#B23A2A"
-blueColor = "#7A2E1C"
-orangeColor = "#C2702E"
-violetColor = "#6B3A5A"
-yellowColor = "#C08A2E"
-grayColor = "#7A6655"
+greenColor = "#1F7A6E"
+redColor = "#C8492D"
+blueColor = "#1F7A6E"
+orangeColor = "#D9772B"
+violetColor = "#7A4A8C"
+yellowColor = "#E0A21F"
+grayColor = "#6E5A4C"
 
-# Grafik: mahogany, hijau, emas, terakota, hijau muda, coklat tua
-chartCategoricalColors = ["#7A2E1C", "#2F6B45", "#C08A2E", "#C2573A", "#7FA77F", "#5A3A28"]
+# Grafik: terakota, toska, kunyit, ungu, hijau muda, coklat
+chartCategoricalColors = ["#D9573B", "#1F7A6E", "#E8A928", "#7A4A8C", "#6FB28A", "#6B4430"]
 
-dataframeHeaderBackgroundColor = "#F1E2C6"
-dataframeBorderColor = "#E2CFAB"
+dataframeHeaderBackgroundColor = "#FFE2A8"
+dataframeHeaderTextColor = "#2E1D14"
+dataframeBorderColor = "#E9CFA4"
 
 [theme.sidebar]
-backgroundColor = "#3A140C"
-secondaryBackgroundColor = "#4E1E13"
-codeBackgroundColor = "#4E1E13"
-codeTextColor = "#F7EBD3"
-textColor = "#F7EBD3"
-primaryColor = "#E8CC8A"
-linkColor = "#E8CC8A"
-borderColor = "#6B2E1F"
+backgroundColor = "#1F7A6E"
+secondaryBackgroundColor = "#2A8C7F"
+codeBackgroundColor = "#17655B"
+codeTextColor = "#FFF6E6"
+textColor = "#FFFFFF"
+primaryColor = "#FFD166"
+linkColor = "#FFD166"
+borderColor = "#2E1D14"

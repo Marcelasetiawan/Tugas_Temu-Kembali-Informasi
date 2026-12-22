@@ -27,7 +27,7 @@ MENU = {
     ],
     "Data": [
         ("Dataset", "app_pages/dataset.py", ":material/database:",
-         "Struktur dataset Tugas 1, hasil pembersihan, dan daftar dokumen",
+         "Struktur dataset, hasil pembersihan, dan daftar dokumen",
          None),
         ("Query dan ground truth", "app_pages/query_uji.py", ":material/fact_check:",
          "Query uji, kriteria relevansi, dan dokumen yang dianggap benar",

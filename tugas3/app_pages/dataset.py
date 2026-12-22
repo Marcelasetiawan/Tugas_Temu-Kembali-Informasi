@@ -11,7 +11,7 @@ report = engines.report
 kata = df["content"].str.split().str.len()
 
 with st.container(horizontal=True):
-    st.metric("Dokumen awal (CSV Tugas 1)", report["Dokumen awal"], border=True)
+    st.metric("Dokumen awal (hasil crawling)", report["Dokumen awal"], border=True)
     st.metric("Setelah dibersihkan", len(df), border=True)
     st.metric("Rata-rata kata per dokumen", f"{kata.mean():.0f}", border=True)
     st.metric("Kata terpendek / terpanjang", f"{kata.min()} / {kata.max()}", border=True)
@@ -52,11 +52,21 @@ with st.container(key="card_struktur"):
         "contoh isi": [str(contoh[c])[:80] for c in df.columns[:8]],
     }), hide_index=True, width="stretch")
 
+def reset_kalau_kategori_kosong():
+    # kategori dihapus semua: daftar kembali ke awal
+    if not st.session_state["ds_kat"]:
+        st.session_state["ds_cari"] = ""
+        st.session_state["ds_doc"] = None
+
+
 with st.container(key="card_jelajah"):
     card_title("Jelajah dokumen")
     with st.container(horizontal=True, vertical_alignment="bottom"):
-        cari_judul = st.text_input("Cari judul", placeholder="contoh: reog", key="ds_cari")
-        pilih_kat = st.multiselect("Kategori", sorted(df["kategori"].unique()), key="ds_kat")
+        # type search memberi tombol x untuk menghapus seluruh teks
+        cari_judul = st.text_input("Cari judul", placeholder="contoh: reog", key="ds_cari",
+                                   type="search", live=True)
+        pilih_kat = st.multiselect("Kategori", sorted(df["kategori"].unique()), key="ds_kat",
+                                   placeholder="Semua kategori", on_change=reset_kalau_kategori_kosong)
     tampil = df.assign(jumlah_kata=kata)
     if cari_judul:
         tampil = tampil[tampil["title"].str.contains(cari_judul, case=False, regex=False)]
@@ -67,7 +77,9 @@ with st.container(key="card_jelajah"):
                  width="stretch", height=320,
                  column_config={"url": st.column_config.LinkColumn("url", display_text="buka")})
     if len(tampil):
-        doc = st.selectbox("Baca isi dokumen", tampil["doc_id"] + " · " + tampil["title"], key="ds_doc")
-        d = engines.docs.loc[doc.split(" · ")[0]]
-        with st.expander(d["title"]):
-            st.write(d["content"])
+        doc = st.selectbox("Baca isi dokumen", tampil["doc_id"] + " · " + tampil["title"], key="ds_doc",
+                           index=None, placeholder="Pilih dokumen yang mau dibaca")
+        if doc:
+            d = engines.docs.loc[doc.split(" · ")[0]]
+            with st.expander(d["title"], expanded=True):
+                st.write(d["content"])
