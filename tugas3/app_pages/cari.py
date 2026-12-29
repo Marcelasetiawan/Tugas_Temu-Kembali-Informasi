@@ -13,7 +13,7 @@ with st.container(key="card_sky_cari"):
         # metode awal bisa dari URL, misalnya ?metode=hybrid
         dari_url = {v: k for k, v in METODE.items()}.get(st.query_params.get("metode", ""), "Semantic")
         label = st.segmented_control("Metode", list(METODE), default=dari_url, key="cari_metode")
-        top_k = st.slider("Top-k", 3, 20, 5, key="cari_topk")
+        top_k = st.slider("Top-k", 5, 20, 5, key="cari_topk")
 
 metode = METODE[label or "Semantic"]
 

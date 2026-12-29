@@ -13,7 +13,7 @@ with st.container(key="card_mirip_pilih"):
     with st.container(horizontal=True, vertical_alignment="bottom"):
         dipilih = st.selectbox("Dokumen", [f"{d} · {docs.loc[d, 'title']}" for d in ids], key="mirip_doc",
                                index=None, placeholder="Pilih atau ketik judul dokumen")
-        top_k = st.slider("Jumlah dokumen mirip", 3, 10, 5, key="mirip_topk")
+        top_k = st.slider("Jumlah dokumen mirip", 5, 10, 5, key="mirip_topk")
     if dipilih is not None:
         doc_id = dipilih.split(" · ")[0]
         d = docs.loc[doc_id]

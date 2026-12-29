@@ -78,8 +78,8 @@ with st.container(key="card_alur"):
     card_title("Begini cara kami mencarikan untukmu", "Semua terjadi dalam hitungan detik")
     steps_row([
         ("Kamu bercerita", "Tulis yang kamu cari dengan kalimat bebas, boleh panjang boleh pendek."),
-        ("Kami pahami maksudnya", "Kalimatmu diubah jadi angka yang mewakili maknanya, "
-                                  "jadi kata yang beda tapi artinya mirip tetap ketemu."),
+        ("Kalimatmu dijadikan vektor", "Kalimatmu diubah jadi vektor, lalu dicari artikel "
+                                       "yang vektornya paling dekat."),
         ("Kami cocokkan katanya", "Artikel yang memuat kata-kata dari kalimatmu juga ikut dicari."),
         ("Hasilnya digabung", "Dua daftar tadi digabung, artikel yang unggul di keduanya naik ke atas."),
         ("Tinggal baca", "Artikel teratas muncul lengkap dengan potongan teks yang paling nyambung."),

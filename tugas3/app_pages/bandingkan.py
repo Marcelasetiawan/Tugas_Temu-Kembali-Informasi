@@ -13,7 +13,7 @@ with st.container(key="card_lavender_banding"):
     with st.container(horizontal=True, vertical_alignment="bottom"):
         dipilih = st.selectbox("Query uji", pilihan, index=None, key="banding_pilih",
                                placeholder="Pilih query uji, atau pilih Ketik query sendiri")
-        top_k = st.slider("Top-k", 3, 10, 5, key="banding_topk")
+        top_k = st.slider("Top-k", 5, 10, 5, key="banding_topk")
     relevan = None
     if dipilih is None:
         query = ""
