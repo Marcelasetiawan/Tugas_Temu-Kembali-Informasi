@@ -499,5 +499,10 @@ Browser akan terbuka di http://localhost:8501.
 
 ## Laporan
 
-Laporan tugas tidak disimpan di repository ini. Laporan dapat dibuka di
-[folder Google Drive berikut](https://drive.google.com/drive/folders/1LFiDMa0cGN_nhqXaj7izRktCKw9194EZ?usp=sharing).
+Laporan tugas tidak disimpan di repository ini. Laporan setiap tugas dapat dibuka di folder Google Drive berikut.
+
+| Tugas | Topik | Folder laporan |
+|---|---|---|
+| Tugas 1 | Crawling data | [Google Drive Tugas 1](https://drive.google.com/drive/folders/1jBH6Sn9g0GGQ_3Y_67_vnGlX_CaED2Sr?usp=drive_link) |
+| Tugas 2 | Mesin pencari klasik | [Google Drive Tugas 2](https://drive.google.com/drive/folders/1LFiDMa0cGN_nhqXaj7izRktCKw9194EZ?usp=sharing) |
+| Tugas 3 | Semantic Search dan Hybrid Search | [Google Drive Tugas 3](https://drive.google.com/drive/folders/1rFYQBmgo_H40ydXHF2ZLj66P_gTH2Flu?usp=sharing) |
