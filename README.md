@@ -363,7 +363,7 @@ Semua angka di aplikasi dibaca dari `model_tersimpan/`, dataset, dan folder `eva
 
 #### 1. Dashboard
 
-Ringkasan koleksi: jumlah dokumen per kategori, jumlah chunk, dimensi vektor, dan jumlah query uji. Ada juga model yang sedang dipakai (dibaca dari `config.json`), alur pencarian, grafik MAP tiap metode dengan metode terbaik ditandai hijau, dan metode terbaik per jenis query.
+Halaman pembuka yang ditulis dari sisi pengguna. Ada kotak cari langsung (query dibawa ke halaman Cari dokumen dengan metode Hybrid), contoh query yang bisa diklik, pintasan ke menu utama, alur pencarian dengan bahasa sederhana, artikel pilihan yang berganti setiap hari, jumlah artikel per kategori, grafik MAP tiap metode, dan tips memilih metode per jenis query. Angka teknis (jumlah chunk, dimensi vektor, model, parameter BM25 dan RRF) ada di bagian "Untuk yang penasaran: detail teknis".
 
 ![Dashboard](tugas3/docs/gambar/dashboard.jpg)
 

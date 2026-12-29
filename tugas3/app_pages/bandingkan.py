@@ -1,6 +1,6 @@
 import streamlit as st
 
-from src.app_utils import METODE, cari, get_engines, get_queries, tampilkan_hasil
+from src.app_utils import METODE, cari, get_engines, get_queries, kartu_hasil, tampilkan_hasil
 from src.metrics import precision_at_k
 
 engines = get_engines()
@@ -36,12 +36,19 @@ id_per_metode = [{r["doc_id"] for r in semua[label]} for label in urutan]
 sama = set.intersection(*id_per_metode)
 st.caption(f"{len(sama)} dari {top_k} dokumen muncul di ketiga metode.")
 
-kolom = st.columns(3)
-for col, label in zip(kolom, urutan):
+for col, label in zip(st.columns(3), urutan):
     with col:
         st.subheader(label)
         if relevan is not None:
             ids = [r["doc_id"] for r in semua[label]]
             st.metric(f"P@{top_k}", f"{precision_at_k(ids, relevan, top_k):.2f}")
-        tampilkan_hasil(semua[label], query, METODE[label], relevan=relevan, maks_kata=30,
-                        key_prefix=METODE[label])
+        if not semua[label]:
+            tampilkan_hasil([], query, METODE[label])
+
+# kartu disusun per baris (peringkat), jadi kartu yang sejajar tingginya sama
+for i in range(max(len(h) for h in semua.values())):
+    for col, label in zip(st.columns(3), urutan):
+        with col:
+            if i < len(semua[label]):
+                kartu_hasil(semua[label][i], query, METODE[label], relevan=relevan, maks_kata=30,
+                            key_prefix=METODE[label], height="stretch")

@@ -169,16 +169,21 @@ def tampilkan_hasil(hasil, query, metode, relevan=None, maks_kata=70, key_prefix
         st.warning("Tidak ada dokumen yang cocok dengan query ini.", icon=":material/search_off:")
         return
     for r in hasil:
-        with st.container(key=f"card_hasil_{key_prefix}_{r['rank']}"):
-            with st.container(horizontal=True, vertical_alignment="center"):
-                st.badge(f"#{r['rank']}", color="primary")
-                st.markdown(f"**[{r['title']}]({r['url']})**")
-                if relevan is not None and r["doc_id"] in relevan:
-                    st.badge("relevan", icon=":material/check:", color="green")
-            info = f"{label_skor(metode)} {r['score']:.4f} · {r['doc_id']} · kategori {r['kategori']}"
-            if metode == "hybrid":
-                rb = f"#{r['rank_bm25']}" if r["rank_bm25"] else "tidak masuk 100 besar"
-                rs = f"#{r['rank_semantic']}" if r["rank_semantic"] else "tidak masuk 100 besar"
-                info += f" · peringkat di BM25 {rb}, di Semantic {rs}"
-            st.caption(info)
-            st.markdown(tebalkan(potong(r["passage"], maks_kata), query))
+        kartu_hasil(r, query, metode, relevan, maks_kata, key_prefix)
+
+
+def kartu_hasil(r, query, metode, relevan=None, maks_kata=70, key_prefix="hasil", height="content"):
+    """Satu kartu hasil. height="stretch" dipakai supaya kartu sebaris sama tinggi."""
+    with st.container(key=f"card_hasil_{key_prefix}_{r['rank']}", height=height):
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.badge(f"#{r['rank']}", color="primary")
+            st.markdown(f"**[{r['title']}]({r['url']})**")
+            if relevan is not None and r["doc_id"] in relevan:
+                st.badge("relevan", icon=":material/check:", color="green")
+        info = f"{label_skor(metode)} {r['score']:.4f} · {r['doc_id']} · kategori {r['kategori']}"
+        if metode == "hybrid":
+            rb = f"#{r['rank_bm25']}" if r["rank_bm25"] else "tidak masuk 100 besar"
+            rs = f"#{r['rank_semantic']}" if r["rank_semantic"] else "tidak masuk 100 besar"
+            info += f" · peringkat di BM25 {rb}, di Semantic {rs}"
+        st.caption(info)
+        st.markdown(tebalkan(potong(r["passage"], maks_kata), query))

@@ -22,7 +22,7 @@ st.set_page_config(page_title="Pustaka Budaya · Tugas 3", page_icon=str(Path(__
 MENU = {
     "": [
         ("Dashboard", "app_pages/beranda.py", ":material/home:",
-         "Ringkasan koleksi dokumen dan hasil evaluasi",
+         "Yuk, jelajahi tradisi dan kesenian Indonesia",
          None),
     ],
     "Data": [

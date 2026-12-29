@@ -1,6 +1,6 @@
 """
 Komponen tampilan dashboard. Gayanya seperti stiker: garis tepi coklat tua tebal,
-bayangan padat, warna terakota, toska, dan kunyit, dengan pola kawung di latar.
+bayangan padat, warna batik sogan (coklat soga, merah bata, emas, nila), pola kawung di latar.
 Gambar pola dan logo ada di folder static/ (lihat .streamlit/config.toml).
 """
 
@@ -12,13 +12,13 @@ import altair as alt
 import streamlit as st
 
 # nama lama tetap dipakai supaya halaman lain tidak perlu diubah
-MAHONI = "#D9573B"    # terakota
-HIJAU = "#1F7A6E"     # toska
-EMAS = "#E8A928"      # kunyit
-TERAKOTA = "#E8694A"
+MAHONI = "#B4462F"    # merah bata
+HIJAU = "#3F6E4A"     # hijau daun tua
+EMAS = "#D9A033"      # emas
+TERAKOTA = "#C4553A"
 COKLAT = "#6B4430"
-DAUN = "#6FB28A"
-UNGU = "#7A4A8C"
+DAUN = "#7FA65A"
+UNGU = "#2F4E78"     # nila
 TEKS = "#2E1D14"
 
 POLA = "app/static/pola_kawung.png"
@@ -28,8 +28,8 @@ LOGO_BESAR = "app/static/logo.png"
 
 CSS = """
 <style>
-:root { --ink:#2E1D14; --krem:#FFF6E6; --kertas:#FFFDF8; --terakota:#D9573B;
-        --toska:#1F7A6E; --kunyit:#FFC94A; }
+:root { --ink:#2E1D14; --krem:#F6E9CF; --kertas:#FFF8EA; --terakota:#B4462F;
+        --toska:#6A3B22; --kunyit:#E9B949; }
 
 /* ---------- latar halaman: krem dengan pola kawung ---------- */
 [data-testid="stAppViewContainer"] { background: url("__POLA__") 0 0 / 120px repeat, var(--krem); }
@@ -54,16 +54,16 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a p { font-weight: 7
                 border-radius:18px; padding:5px; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-5deg); }
 .sb-title { font-family:'Fredoka', sans-serif; font-weight:700; font-size:1.45rem; line-height:1.05; color:#FFFFFF;
             -webkit-text-stroke: 1.2px var(--ink); paint-order: stroke fill; text-shadow: 2px 2px 0 var(--ink); }
-.sb-sub { color:#FFD166; font-size:0.8rem; font-weight:700; margin-top:4px; }
-.sb-section { color:#FFD166; font-size:0.76rem; font-weight:800; letter-spacing:0.14em;
+.sb-sub { color:#F2C55C; font-size:0.8rem; font-weight:700; margin-top:4px; }
+.sb-section { color:#F2C55C; font-size:0.76rem; font-weight:800; letter-spacing:0.14em;
               text-transform:uppercase; margin: 18px 0 2px 6px; }
 .sb-foot { color:#FFFFFF; font-size:0.78rem; line-height:1.65; background: rgba(0,0,0,0.16);
            border: 2px dashed rgba(255,255,255,0.55); border-radius:16px; padding: 10px 12px; margin-top: 16px; }
-.sb-foot b { color:#FFD166; font-weight:800; }
+.sb-foot b { color:#F2C55C; font-weight:800; }
 
 /* ---------- header halaman: pita terakota berbintik ---------- */
 .tb-header { display:flex; justify-content:space-between; align-items:center; gap:18px;
-             background: radial-gradient(rgba(255,255,255,0.30) 2px, transparent 2.6px) 0 0 / 18px 18px, #E8694A;
+             background: radial-gradient(rgba(255,255,255,0.30) 2px, transparent 2.6px) 0 0 / 18px 18px, #B84A30;
              border:3px solid var(--ink); border-radius:26px; padding:20px 26px;
              box-shadow: 6px 6px 0 var(--ink); margin: 0 6px 12px 0; }
 .tb-title { font-family:'Fredoka', sans-serif; font-weight:700; font-size:2.05rem; line-height:1.12; color:#FFFFFF;
@@ -79,7 +79,7 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a p { font-weight: 7
 
 /* ---------- hero di Dashboard ---------- */
 .tb-hero { display:grid; grid-template-columns: 1.6fr 1fr; gap:26px; align-items:center;
-           background: url("__POLA_PUTIH__") 0 0 / 120px repeat, #DDF2EA;
+           background: url("__POLA_PUTIH__") 0 0 / 120px repeat, #DCE3EC;
            border:3px solid var(--ink); border-radius:30px; padding:32px 38px;
            box-shadow: 7px 7px 0 var(--ink); margin-right:7px; }
 .tb-badge { display:inline-block; background: var(--toska); color:#FFFFFF; border:2.5px solid var(--ink);
@@ -88,28 +88,28 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a p { font-weight: 7
 .tb-hero-title { font-family:'Fredoka', sans-serif; font-size:2.45rem; font-weight:700; line-height:1.15;
                  color: var(--ink); margin:20px 0 12px 0; }
 .tb-hero-title em { font-style:normal; color: var(--terakota); padding: 0 4px;
-                    background: linear-gradient(transparent 60%, #FFD98A 60%); }
+                    background: linear-gradient(transparent 60%, #F0CE7E 60%); }
 .tb-hero-text { color:#4A3528; font-size:1rem; font-weight:600; line-height:1.6; max-width:600px; }
 .tb-hero-stats { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:24px; max-width:620px; }
 .tb-stat { border:3px solid var(--ink); border-radius:18px; padding:12px 14px; box-shadow: 4px 4px 0 var(--ink); }
-.tb-stat:nth-child(1) { background:#FFB9A6; transform: rotate(-1.5deg); }
-.tb-stat:nth-child(2) { background:#9EDBCD; }
-.tb-stat:nth-child(3) { background:#FFD98A; transform: rotate(1.5deg); }
+.tb-stat:nth-child(1) { background:#EDB39B; transform: rotate(-1.5deg); }
+.tb-stat:nth-child(2) { background:#B9C8DC; }
+.tb-stat:nth-child(3) { background:#F0CE7E; transform: rotate(1.5deg); }
 .tb-stat-v { font-family:'Fredoka', sans-serif; font-size:1.75rem; font-weight:700; color: var(--ink); line-height:1.1; }
 .tb-stat-l { font-size:0.8rem; color: var(--ink); font-weight:700; margin-top:2px; }
 .tb-hero-logo { text-align:center; }
-.tb-hero-logo img { width:min(210px, 100%); background: var(--kunyit); border:3px solid var(--ink); border-radius:50%;
+.tb-hero-logo img.tb-logo { width:min(210px, 100%); background: var(--kunyit); border:3px solid var(--ink); border-radius:50%;
                     padding:20px; box-shadow: 6px 6px 0 var(--ink); animation: goyang 5s ease-in-out infinite; }
 .tb-hero-cap { display:inline-block; font-family:'Fredoka', sans-serif; font-weight:600; color: var(--ink);
                background: var(--kertas); border:2.5px solid var(--ink); border-radius:999px;
                padding:3px 14px; margin-top:16px; box-shadow: 2px 2px 0 var(--ink); }
 @keyframes goyang { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@media (prefers-reduced-motion: reduce) { .tb-hero-logo img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tb-hero-logo img.tb-logo { animation: none; } }
 @media (max-width: 900px) { .tb-hero { grid-template-columns: 1fr; } .tb-hero-logo { display:none; }
                             .tb-hero-stats { grid-template-columns: 1fr; } }
 
 /* ---------- banner biasa ---------- */
-.tb-banner { background: radial-gradient(rgba(255,255,255,0.28) 2px, transparent 2.6px) 0 0 / 18px 18px, #E8694A;
+.tb-banner { background: radial-gradient(rgba(255,255,255,0.28) 2px, transparent 2.6px) 0 0 / 18px 18px, #B84A30;
              border:3px solid var(--ink); border-radius:24px; padding:24px 28px; color:#FFFFFF;
              box-shadow: 6px 6px 0 var(--ink); }
 .tb-banner-date { font-size:0.78rem; font-weight:800; letter-spacing:0.08em; color:#FFFFFF; text-transform:uppercase; }
@@ -120,11 +120,11 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a p { font-weight: 7
 /* ---------- langkah bernomor ---------- */
 .tb-steps { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:16px; margin-bottom:6px; }
 .tb-step { border:2.5px solid var(--ink); border-radius:18px; padding:14px 16px; box-shadow: 4px 4px 0 var(--ink); }
-.tb-step:nth-child(5n+1) { background:#FFE1D8; }
-.tb-step:nth-child(5n+2) { background:#D6F0EA; }
-.tb-step:nth-child(5n+3) { background:#FFF0C2; }
-.tb-step:nth-child(5n+4) { background:#ECDDF4; }
-.tb-step:nth-child(5n+5) { background:#E1F1DC; }
+.tb-step:nth-child(5n+1) { background:#F2D2C2; }
+.tb-step:nth-child(5n+2) { background:#D9E0EC; }
+.tb-step:nth-child(5n+3) { background:#F5E2AE; }
+.tb-step:nth-child(5n+4) { background:#E8D5CB; }
+.tb-step:nth-child(5n+5) { background:#DDE5C8; }
 .tb-step-num { width:34px; height:34px; border-radius:50%; background: var(--terakota); color:#FFFFFF;
                border:2.5px solid var(--ink); font-family:'Fredoka', sans-serif; font-weight:700;
                display:flex; align-items:center; justify-content:center; margin-bottom:8px; }
@@ -136,17 +136,17 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a p { font-weight: 7
 .tb-card { background: var(--kertas); border:3px solid var(--ink); border-radius:22px; padding:16px 18px 16px 18px;
            box-shadow: 5px 5px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
 .tb-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
-.tb-card:nth-child(4n+1) { background:#FFE2D6; }
-.tb-card:nth-child(4n+2) { background:#D9F1E8; }
-.tb-card:nth-child(4n+3) { background:#FFF0C7; }
-.tb-card:nth-child(4n+4) { background:#ECE2F7; }
+.tb-card:nth-child(4n+1) { background:#F2D2C2; }
+.tb-card:nth-child(4n+2) { background:#DDE5C8; }
+.tb-card:nth-child(4n+3) { background:#F5E2AE; }
+.tb-card:nth-child(4n+4) { background:#E8D5CB; }
 .tb-card-top { display:flex; justify-content:space-between; align-items:flex-start; }
 .tb-card-label { color:#6E5A4C; font-size:0.86rem; font-weight:700; }
 .tb-card-value { font-family:'Fredoka', sans-serif; font-size:2rem; font-weight:700; color: var(--ink); margin-top:2px; line-height:1.1; }
 .tb-card-sub { color:#6E5A4C; font-size:0.8rem; font-weight:600; margin-top:4px; min-height:1.1rem; }
 .tb-icon { width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center;
            border:2.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: rotate(6deg); }
-.tb-track { height:12px; background:#FFF0D6; border:2px solid var(--ink); border-radius:99px; margin-top:12px; overflow:hidden; }
+.tb-track { height:12px; background:#F6E6C4; border:2px solid var(--ink); border-radius:99px; margin-top:12px; overflow:hidden; }
 .tb-fill { height:100%; border-radius:99px;
            background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.25) 0 6px, transparent 6px 12px) !important; }
 
@@ -156,7 +156,7 @@ section[data-testid="stSidebar"] [data-testid="stPageLink"] a p { font-weight: 7
 .tb-row-val { text-align:right; font-weight:800; color: var(--ink); font-size:0.9rem; }
 
 /* ---------- kartu Streamlit (container ber-key "card...") ---------- */
-div[class*="st-key-card"] { background:#FFF0C7; border:3px solid var(--ink) !important; border-radius:24px;
+div[class*="st-key-card"] { background:#F5E2AE; border:3px solid var(--ink) !important; border-radius:24px;
                             padding: 20px 22px; box-shadow: 6px 6px 0 var(--ink); margin-right:6px; }
 __WARNA_KARTU__
 div[class*="st-key-card_hasil"] { box-shadow: 4px 4px 0 var(--ink); }
@@ -168,6 +168,18 @@ div[class*="st-key-card"] [data-baseweb="input"] input, div[class*="st-key-card"
 .tb-card-title::before { content:""; display:inline-block; width:13px; height:13px; border-radius:50%;
                          background: var(--terakota); border:2px solid var(--ink); margin-right:9px; vertical-align:2px; }
 .tb-card-caption { color:#6E5A4C; font-size:0.84rem; font-weight:600; margin-bottom:6px; }
+
+/* ---------- kotak pilihan menu di Dashboard ---------- */
+.tb-judul-bagian { font-family:'Fredoka', sans-serif; font-weight:700; font-size:1.45rem; color: var(--ink);
+                   display:inline-block; background: var(--kunyit); border:3px solid var(--ink); border-radius:999px;
+                   padding:4px 20px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.5deg); margin-bottom:4px; }
+div[class*="st-key-card_aksi"] { transition: transform .15s ease, box-shadow .15s ease; }
+div[class*="st-key-card_aksi"]:hover { transform: translate(-3px, -3px) rotate(-0.6deg); box-shadow: 9px 9px 0 var(--ink); }
+.tb-aksi-ico { width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+               border:3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-8deg); margin-bottom:10px; }
+.tb-aksi-t { font-family:'Fredoka', sans-serif; font-weight:700; font-size:1.2rem; color: var(--ink); line-height:1.2; }
+.tb-aksi-d { color:#4A3528; font-size:0.88rem; font-weight:600; line-height:1.45; margin-top:4px; }
+div[class*="st-key-card_cari_cepat"] [data-baseweb="input"] { border:2.5px solid var(--ink) !important; border-radius:16px; }
 
 /* ---------- tombol ---------- */
 [data-testid="stBaseButton-primary"] { border:2.5px solid var(--ink) !important; box-shadow: 4px 4px 0 var(--ink);
@@ -182,7 +194,7 @@ div[class*="_examples"] button { border-radius:999px; min-height:34px; padding:2
                                  background:#FFFFFF !important; border:2.5px solid var(--ink) !important;
                                  box-shadow: 2px 2px 0 var(--ink); }
 div[class*="_examples"] button p { font-size:0.88rem; font-weight:700; color: var(--ink) !important; }
-div[class*="_examples"] button:hover { background:#FFE7B8 !important; }
+div[class*="_examples"] button:hover { background:#F3D9A0 !important; }
 div[class*="_clear"] button { background:#FFFFFF !important; }
 div[class*="_clear"] button p, div[class*="_clear"] button span { color: var(--terakota) !important; font-weight:700; }
 div[class*="_clear"] button:disabled { opacity:0.55; }
@@ -191,37 +203,68 @@ div[class*="_clear"] button:disabled { opacity:0.55; }
 [data-testid="stExpander"] details { background: var(--kertas); border:2.5px solid var(--ink) !important;
                                      border-radius:18px; box-shadow: 4px 4px 0 var(--ink); }
 [data-testid="stExpander"] summary p { font-family:'Fredoka', sans-serif; font-weight:600; color: var(--ink); }
-div[data-testid="stMetric"] { background:#FFF0C7; border:2.5px solid var(--ink); border-radius:18px;
+div[data-testid="stMetric"] { background:#F5E2AE; border:2.5px solid var(--ink); border-radius:18px;
                               padding:10px 16px; box-shadow: 4px 4px 0 var(--ink); }
 /* metric yang berjajar diberi warna bergantian */
-[data-testid="stElementContainer"]:nth-child(4n+1) div[data-testid="stMetric"] { background:#FFE2D6; }
-[data-testid="stElementContainer"]:nth-child(4n+2) div[data-testid="stMetric"] { background:#D9F1E8; }
-[data-testid="stElementContainer"]:nth-child(4n+3) div[data-testid="stMetric"] { background:#FFF0C7; }
-[data-testid="stElementContainer"]:nth-child(4n+4) div[data-testid="stMetric"] { background:#ECE2F7; }
-[data-testid="stColumn"]:nth-child(4n+1) div[data-testid="stMetric"] { background:#FFE2D6; }
-[data-testid="stColumn"]:nth-child(4n+2) div[data-testid="stMetric"] { background:#D9F1E8; }
-[data-testid="stColumn"]:nth-child(4n+3) div[data-testid="stMetric"] { background:#FFF0C7; }
-[data-testid="stColumn"]:nth-child(4n+4) div[data-testid="stMetric"] { background:#ECE2F7; }
+[data-testid="stElementContainer"]:nth-child(4n+1) div[data-testid="stMetric"] { background:#F2D2C2; }
+[data-testid="stElementContainer"]:nth-child(4n+2) div[data-testid="stMetric"] { background:#DDE5C8; }
+[data-testid="stElementContainer"]:nth-child(4n+3) div[data-testid="stMetric"] { background:#F5E2AE; }
+[data-testid="stElementContainer"]:nth-child(4n+4) div[data-testid="stMetric"] { background:#E8D5CB; }
+[data-testid="stColumn"]:nth-child(4n+1) div[data-testid="stMetric"] { background:#F2D2C2; }
+[data-testid="stColumn"]:nth-child(4n+2) div[data-testid="stMetric"] { background:#DDE5C8; }
+[data-testid="stColumn"]:nth-child(4n+3) div[data-testid="stMetric"] { background:#F5E2AE; }
+[data-testid="stColumn"]:nth-child(4n+4) div[data-testid="stMetric"] { background:#E8D5CB; }
 div[data-testid="stMetricValue"] > div { font-family:'Fredoka', sans-serif; font-size:1.6rem; font-weight:700; color: var(--ink); }
 
+/* ---------- stiker budaya: di sekitar logo Dashboard dan parade di atas footer ---------- */
+.tb-hero-logo { container-type: inline-size; }
+.tb-rumpun { position: relative; width: 360px; height: 262px; margin: 0 auto; }
+.tb-rumpun img.tb-logo { position: absolute; left: 75px; top: 16px; width: 210px; height: 210px; box-sizing: border-box; }
+/* kolom agak sempit: logo dan stiker diperkecil bersama, jadi jaraknya tetap sama */
+@container (max-width: 359px) and (min-width: 280px) {
+    .tb-rumpun { transform: scale(0.78); transform-origin: top center;
+                 margin: 0 0 -58px calc((100% - 360px) / 2); }
+}
+/* kolom terlalu sempit: stiker disembunyikan dan logo kembali biasa supaya tidak menabrak */
+@container (max-width: 279px) {
+    .tb-stk { display: none; }
+    .tb-rumpun { width: auto; height: auto; }
+    .tb-rumpun img.tb-logo { position: static; width: min(210px, 100%); height: auto; }
+}
+.tb-stk { position: absolute; z-index: 2; filter: drop-shadow(2.5px 2.5px 0 rgba(46,29,20,0.85));
+          animation: bb-melayang var(--d, 6s) ease-in-out var(--t, 0s) infinite; }
+.tb-stk.putar { animation: bb-putar var(--d, 24s) linear var(--t, 0s) infinite; }
+.tb-stk.ayun { transform-origin: 50% 0; animation: bb-ayun var(--d, 4s) ease-in-out var(--t, 0s) infinite; }
+.tb-parade { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; gap: 6px 26px;
+             margin: 34px 6px 0 0; }
+.tb-parade img { height: 44px; width: auto; filter: drop-shadow(2px 2px 0 rgba(46,29,20,0.85));
+                 animation: bb-lompat 2.6s ease-in-out var(--t, 0s) infinite; }
+@keyframes bb-melayang { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+                         50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 6deg)); } }
+@keyframes bb-putar { to { transform: rotate(360deg); } }
+@keyframes bb-ayun { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes bb-lompat { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-9px) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .tb-stk, .tb-parade img { animation: none !important; } }
+
 /* ---------- footer ---------- */
-.tb-foot { margin: 30px 6px 0 0; padding: 14px 18px; border-radius: 20px; text-align:center; font-size:0.82rem;
+.tb-foot { margin: 12px 6px 0 0; padding: 14px 18px; border-radius: 20px; text-align:center; font-size:0.82rem;
            font-weight:600; color:#FFFFFF; border:3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
            background: url("__POLA_PUTIH__") 0 0 / 120px repeat, var(--toska); }
-.tb-foot b { color:#FFD166; }
+.tb-foot b { color:#F2C55C; }
 </style>
 """
 
 # warna pastel tiap kartu, supaya tidak sama dengan latar krem
-PASTEL = {"butter": "#FFF0C7", "peach": "#FFE2D6", "mint": "#D9F1E8", "sky": "#DCEFF7",
-          "lavender": "#ECE2F7", "rose": "#FCE0E7", "lime": "#E6F2D5"}
+PASTEL = {"butter": "#F5E2AE", "peach": "#F2D2C2", "mint": "#DDE5C8", "sky": "#D9E0EC",
+          "lavender": "#E8D5CB", "rose": "#F0CFC6", "lime": "#E7E1BE"}
 WARNA_KARTU = {
     # warna yang sudah tertulis di nama key
     "card_sky": "sky", "card_peach": "peach", "card_mint": "mint", "card_rose": "rose",
     "card_lavender": "lavender", "card_butter": "butter",
     # Dashboard
-    "card_status_model": "butter", "card_alur": "sky", "card_map": "peach", "card_jenis": "mint",
-    "card_peta_menu": "lavender",
+    "card_cari_cepat": "butter", "card_aksi_cari": "peach", "card_aksi_banding": "mint",
+    "card_aksi_koleksi": "sky", "card_aksi_mirip": "lavender", "card_alur": "sky",
+    "card_pilihan": "rose", "card_koleksi": "lime", "card_map": "peach", "card_jenis": "mint",
     # Dataset
     "card_bersih": "butter", "card_kategori": "mint", "card_panjang": "sky", "card_struktur": "peach",
     "card_jelajah": "lavender",
@@ -280,6 +323,78 @@ def svg(name, color=TEKS, size=22):
     return f'<img src="data:image/svg+xml;base64,{b64}" width="{size}" height="{size}" alt="">'
 
 
+# Gambar budaya untuk latar, gaya stiker: isi berwarna dan garis coklat tua
+GARIS = 'stroke="#2E1D14" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"'
+BUDAYA = {
+    "gunungan": ("0 0 60 82",
+        '<path d="M30 4C44 18 54 34 54 52C54 66 44 74 30 76C16 74 6 66 6 52C6 34 16 18 30 4Z" fill="#B84A30"/>'
+        '<path d="M30 20V66M30 34l-9-6M30 34l9-6M30 46l-12-6M30 46l12-6M30 58l-8-4M30 58l8-4" fill="none"/>'
+        '<rect x="20" y="64" width="20" height="9" rx="2" fill="#E9B949"/><path d="M30 76v5"/>'),
+    "angklung": ("0 0 64 72",
+        '<rect x="6" y="6" width="6" height="58" rx="2" fill="#C98B4E"/><rect x="52" y="6" width="6" height="58" rx="2" fill="#C98B4E"/>'
+        '<rect x="6" y="8" width="52" height="6" rx="2" fill="#C98B4E"/><rect x="4" y="60" width="56" height="8" rx="3" fill="#8B5A3C"/>'
+        '<rect x="17" y="24" width="11" height="34" rx="4" fill="#E9B949"/><rect x="35" y="16" width="11" height="42" rx="4" fill="#E9B949"/>'
+        '<path d="M17 36h11M35 30h11M35 44h11" fill="none"/>'),
+    "rumah": ("0 0 80 66",
+        '<rect x="16" y="34" width="48" height="22" rx="2" fill="#B84A30"/>'
+        '<path d="M4 12C16 30 28 30 40 24C52 30 64 30 76 12L68 36H12Z" fill="#8B5A3C"/>'
+        '<rect x="34" y="40" width="12" height="16" rx="2" fill="#E9B949"/>'
+        '<path d="M20 56v8M60 56v8M30 56v8M50 56v8M20 44h8M52 44h8" fill="none"/>'),
+    "kawung": ("0 0 60 60",
+        '<ellipse cx="30" cy="15" rx="9" ry="13" fill="#E9B949"/><ellipse cx="30" cy="45" rx="9" ry="13" fill="#E9B949"/>'
+        '<ellipse cx="15" cy="30" rx="13" ry="9" fill="#3C6A9A"/><ellipse cx="45" cy="30" rx="13" ry="9" fill="#3C6A9A"/>'
+        '<circle cx="30" cy="30" r="4.5" fill="#B84A30"/>'),
+    "kipas": ("0 0 72 54",
+        '<path d="M36 48L5 22A40 40 0 0 1 67 22Z" fill="#E39A86"/>'
+        '<path d="M36 48L13 15M36 48L24 9M36 48V7M36 48L48 9M36 48L59 15" fill="none"/>'
+        '<circle cx="36" cy="48" r="4.5" fill="#E9B949"/>'),
+    "topeng": ("0 0 60 70",
+        '<path d="M30 4C48 4 56 18 56 34C56 54 44 66 30 66C16 66 4 54 4 34C4 18 12 4 30 4Z" fill="#FFF8EA"/>'
+        '<path d="M14 29Q20 22 26 29Q20 33 14 29ZM34 29Q40 22 46 29Q40 33 34 29Z" fill="#2E1D14"/>'
+        '<path d="M12 20Q20 13 27 19M33 19Q40 13 48 20M22 48Q30 55 38 48" fill="none"/>'
+        '<circle cx="16" cy="40" r="4" fill="#E39A86" stroke="none"/><circle cx="44" cy="40" r="4" fill="#E39A86" stroke="none"/>'
+        '<path d="M30 8l4 5-4 5-4-5Z" fill="#B84A30"/>'),
+    "layangan": ("0 0 60 84",
+        '<path d="M30 4L54 30L30 60L6 30Z" fill="#3C6A9A"/><path d="M30 4V60M6 30H54" fill="none"/>'
+        '<path d="M30 60Q22 68 32 72Q42 76 30 82" fill="none"/>'
+        '<path d="M26 68l-5-3 1 6ZM34 76l5-3-1 6Z" fill="#B84A30"/>'),
+    "gong": ("0 0 64 70",
+        '<path d="M20 4H44" fill="none"/><path d="M26 4l6 10 6-10" fill="none"/>'
+        '<circle cx="32" cy="40" r="26" fill="#E8A928"/><circle cx="32" cy="40" r="16" fill="none"/>'
+        '<circle cx="32" cy="40" r="7" fill="#E9B949"/>'),
+    "keris": ("0 0 30 92",
+        '<path d="M11 26C9 18 10 10 15 4C20 10 21 18 19 26Z" fill="#8B5A3C"/>'
+        '<path d="M10 31C16 37 4 45 10 53C16 61 6 69 15 89C24 69 14 61 20 53C26 45 14 37 20 31Z" fill="#CFC8BB"/>'
+        '<rect x="5" y="26" width="20" height="6" rx="2" fill="#E9B949"/>'),
+    "kamboja": ("0 0 60 60",
+        "".join(f'<ellipse cx="30" cy="15" rx="8" ry="13" fill="#FFF8EA" transform="rotate({i * 72} 30 30)"/>'
+                for i in range(5))
+        + '<circle cx="30" cy="30" r="6.5" fill="#E9B949"/>'),
+    "ketupat": ("0 0 60 66",
+        '<path d="M30 12L52 36L30 60L8 36Z" fill="#7FA65A"/>'
+        '<path d="M19 24L41 48M41 24L19 48M24 18L46 42M36 18L14 42" fill="none"/>'
+        '<path d="M30 12Q26 3 18 5M30 12Q34 3 42 5" fill="none"/>'),
+}
+
+# Stiker yang mengelilingi logo di Dashboard
+# Area logo berukuran tetap 360 x 262 px, logo 210 px di tengah (pusat 180, 121).
+# Posisi dipilih supaya stiker tetap di luar lingkaran logo walau sedang bergerak.
+# (gambar, kiri px, atas px, lebar px, kelas animasi, durasi s, jeda s, miring deg)
+SEKITAR_LOGO = [
+    ("topeng", 6, 0, 54, "", 6, 0, -10), ("kipas", 286, 0, 64, "", 7, -2, 12),
+    ("angklung", 312, 112, 46, "ayun", 4, -1, 0), ("gong", 296, 214, 44, "ayun", 5, -2, 0),
+    ("gunungan", 8, 104, 40, "", 6.5, -3, -6), ("kamboja", 30, 212, 34, "putar", 20, 0, 0),
+]
+PARADE = ["gunungan", "angklung", "topeng", "kawung", "kipas", "rumah", "gong", "keris",
+          "layangan", "kamboja", "ketupat"]
+
+
+def gambar_budaya(nama):
+    kotak, isi = BUDAYA[nama]
+    raw = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{kotak}" {GARIS}>{isi}</svg>'
+    return "data:image/svg+xml;base64," + base64.b64encode(raw.encode("utf-8")).decode("ascii")
+
+
 def inject_css():
     st.html(CSS)
 
@@ -296,7 +411,7 @@ def sidebar_brand():
 def nav_aktif(nama):
     """Menu sidebar halaman yang sedang dibuka dibuat jadi stiker terakota."""
     st.html(f"""<style>
-    .st-key-nav_{nama} a {{ background:#E8694A !important; border:2.5px solid #2E1D14 !important;
+    .st-key-nav_{nama} a {{ background:#B84A30 !important; border:2.5px solid #2E1D14 !important;
                            box-shadow:3px 3px 0 #2E1D14; }}
     .st-key-nav_{nama} a * {{ color:#FFFFFF !important; font-weight:800; }}
     </style>""")
@@ -332,6 +447,10 @@ def hero(badge, title_html, text, stats):
     stats: list (nilai, keterangan)."""
     items = "".join(f'<div class="tb-stat"><div class="tb-stat-v">{html.escape(str(v))}</div>'
                     f'<div class="tb-stat-l">{html.escape(l)}</div></div>' for v, l in stats)
+    stiker = "".join(
+        f'<img class="tb-stk {k}" src="{gambar_budaya(n)}" alt="" width="{w}" '
+        f'style="left:{x}px;top:{y}px;--d:{d}s;--t:{t}s;--r:{r}deg">'
+        for n, x, y, w, k, d, t, r in SEKITAR_LOGO)
     st.html(f"""
     <div class="tb-hero">
       <div>
@@ -340,13 +459,16 @@ def hero(badge, title_html, text, stats):
         <div class="tb-hero-text">{html.escape(text)}</div>
         <div class="tb-hero-stats">{items}</div>
       </div>
-      <div class="tb-hero-logo"><img src="{LOGO_BESAR}" alt="Logo Pustaka Budaya">
+      <div class="tb-hero-logo"><div class="tb-rumpun"><img class="tb-logo" src="{LOGO_BESAR}" alt="Logo Pustaka Budaya">{stiker}</div>
         <div><span class="tb-hero-cap">Kawung · motif batik Jawa</span></div></div>
     </div>""")
 
 
 def page_footer():
-    st.html('<div class="tb-foot"><b>Pustaka Budaya</b> · Tugas 3 Temu Kembali Informasi · '
+    parade = "".join(f'<img src="{gambar_budaya(n)}" alt="" style="--t:{i * 0.18:.2f}s">'
+                     for i, n in enumerate(PARADE))
+    st.html(f'<div class="tb-parade">{parade}</div>'
+            '<div class="tb-foot"><b>Pustaka Budaya</b> · Tugas 3 Temu Kembali Informasi · '
             'Informatika, Universitas Muhammadiyah Malang · 2026<br>'
             'Data artikel dari indonesiakaya.com</div>')
 
@@ -376,6 +498,13 @@ def kpi_cards(cards):
           <div class="tb-track"><div class="tb-fill" style="width:{pct:.1f}%;background-color:{c['color']}"></div></div>
         </div>""")
     st.html(f'<div class="tb-grid">{"".join(items)}</div>')
+
+
+def aksi_tile(judul, teks, icon, warna):
+    """Isi kotak pilihan menu di Dashboard: ikon bulat, judul, dan keterangan singkat."""
+    st.html(f'<div class="tb-aksi-ico" style="background:{warna}">{svg(icon, "#FFFFFF", 28)}</div>'
+            f'<div class="tb-aksi-t">{html.escape(judul)}</div>'
+            f'<div class="tb-aksi-d">{html.escape(teks)}</div>')
 
 
 def steps_row(steps):

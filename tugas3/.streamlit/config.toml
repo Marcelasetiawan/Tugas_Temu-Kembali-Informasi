@@ -1,4 +1,4 @@
-# Tema budaya yang ceria: terakota (warna batik), toska, kunyit, dan krem
+# Tema batik sogan: coklat soga, merah bata, emas, nila, dan hijau daun di atas gading
 # Garis tepi coklat tua tebal dan bayangan padat diatur di src/ui.py
 
 [server]
@@ -6,12 +6,12 @@ enableStaticServing = true
 
 [theme]
 base = "light"
-primaryColor = "#C8492D"               # terakota: tombol, slider, tab aktif
-backgroundColor = "#FFF6E6"            # krem
-secondaryBackgroundColor = "#FFEBC8"   # latar input dan widget
+primaryColor = "#B4462F"               # merah bata: tombol, slider, tab aktif
+backgroundColor = "#F6E9CF"            # gading
+secondaryBackgroundColor = "#F1DCB4"   # latar input dan widget
 textColor = "#2E1D14"
 borderColor = "#2E1D14"
-linkColor = "#C8492D"
+linkColor = "#B4462F"
 linkUnderline = false
 
 font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
@@ -19,27 +19,27 @@ headingFont = "Fredoka:https://fonts.googleapis.com/css2?family=Fredoka:wght@500
 baseRadius = "large"
 showSidebarBorder = false
 
-greenColor = "#1F7A6E"
-redColor = "#C8492D"
-blueColor = "#1F7A6E"
-orangeColor = "#D9772B"
-violetColor = "#7A4A8C"
-yellowColor = "#E0A21F"
+greenColor = "#3F6E4A"
+redColor = "#B4462F"
+blueColor = "#2F4E78"
+orangeColor = "#C46A2B"
+violetColor = "#6E3B5C"
+yellowColor = "#D9A033"
 grayColor = "#6E5A4C"
 
-# Grafik: terakota, toska, kunyit, ungu, hijau muda, coklat
-chartCategoricalColors = ["#D9573B", "#1F7A6E", "#E8A928", "#7A4A8C", "#6FB28A", "#6B4430"]
+# Grafik: merah bata, nila, emas, hijau daun, coklat soga, ungu manggis
+chartCategoricalColors = ["#B4462F", "#2F4E78", "#D9A033", "#3F6E4A", "#8B5A3C", "#6E3B5C"]
 
-dataframeHeaderBackgroundColor = "#FFE2A8"
+dataframeHeaderBackgroundColor = "#EBCB8B"
 dataframeHeaderTextColor = "#2E1D14"
-dataframeBorderColor = "#E9CFA4"
+dataframeBorderColor = "#E0C79A"
 
 [theme.sidebar]
-backgroundColor = "#1F7A6E"
-secondaryBackgroundColor = "#2A8C7F"
-codeBackgroundColor = "#17655B"
-codeTextColor = "#FFF6E6"
+backgroundColor = "#6A3B22"
+secondaryBackgroundColor = "#7D4A2D"
+codeBackgroundColor = "#552E1A"
+codeTextColor = "#F6E9CF"
 textColor = "#FFFFFF"
-primaryColor = "#FFD166"
-linkColor = "#FFD166"
+primaryColor = "#F2C55C"
+linkColor = "#F2C55C"
 borderColor = "#2E1D14"
