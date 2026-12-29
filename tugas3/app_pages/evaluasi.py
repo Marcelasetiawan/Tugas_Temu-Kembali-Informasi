@@ -35,9 +35,11 @@ with st.container(key="card_peach_query"):
     card_title("Detail per query")
     daftar = per_query[["qid", "query"]].drop_duplicates()
     label = [f"{q.qid} · {q.query}" for q in daftar.itertuples()]
-    dipilih = st.selectbox("Pilih query", label, index=8, key="eval_query")
-    qid = dipilih.split(" · ")[0]
-    detail = per_query[per_query["qid"] == qid].drop(columns=["qid", "query"])
-    st.dataframe(detail, hide_index=True,
-                 column_config={c: st.column_config.NumberColumn(format="%.3f")
-                                for c in ["P@5", "R@5", "P@10", "R@10", "RR", "AP"]})
+    dipilih = st.selectbox("Pilih query", label, index=None, key="eval_query",
+                           placeholder="Pilih query untuk melihat nilainya di setiap metode")
+    if dipilih is not None:
+        qid = dipilih.split(" · ")[0]
+        detail = per_query[per_query["qid"] == qid].drop(columns=["qid", "query"])
+        st.dataframe(detail, hide_index=True,
+                     column_config={c: st.column_config.NumberColumn(format="%.3f")
+                                    for c in ["P@5", "R@5", "P@10", "R@10", "RR", "AP"]})

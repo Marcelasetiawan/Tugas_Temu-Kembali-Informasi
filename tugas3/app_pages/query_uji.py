@@ -38,14 +38,16 @@ with st.container(key="card_daftar_q"):
 with st.container(key="card_detail_q"):
     card_title("Dokumen relevan untuk satu query")
     label = [f"{q.qid} · {q.query}" for q in queries.itertuples()]
-    dipilih = st.selectbox("Pilih query", label, key="gt_query")
-    baris = queries.iloc[label.index(dipilih)]
-    st.caption(f"Kriteria: {baris['kriteria_relevansi']}")
-    docs = engines.docs
-    st.dataframe(pd.DataFrame([
-        {"doc_id": d, "judul": docs.loc[d, "title"], "kategori": docs.loc[d, "kategori"], "url": docs.loc[d, "url"]}
-        for d in baris["relevant"] if d in docs.index]),
-        hide_index=True, width="stretch",
-        column_config={"url": st.column_config.LinkColumn("url", display_text="buka")})
+    dipilih = st.selectbox("Pilih query", label, key="gt_query", index=None,
+                           placeholder="Pilih query untuk melihat dokumen relevannya")
+    if dipilih is not None:
+        baris = queries.iloc[label.index(dipilih)]
+        st.caption(f"Kriteria: {baris['kriteria_relevansi']}")
+        docs = engines.docs
+        st.dataframe(pd.DataFrame([
+            {"doc_id": d, "judul": docs.loc[d, "title"], "kategori": docs.loc[d, "kategori"], "url": docs.loc[d, "url"]}
+            for d in baris["relevant"] if d in docs.index]),
+            hide_index=True, width="stretch",
+            column_config={"url": st.column_config.LinkColumn("url", display_text="buka")})
     st.page_link("app_pages/bandingkan.py", label="Coba query ini di halaman Bandingkan metode",
                  icon=":material/arrow_forward:")

@@ -20,11 +20,10 @@ metode = METODE[label or "Semantic"]
 if not query:
     st.info("Ketik query di atas atau klik salah satu contoh untuk mulai mencari.",
             icon=":material/keyboard:")
-    st.stop()
+else:
+    mulai = time.perf_counter()
+    hasil = cari(engines, query, metode, top_k)
+    lama = time.perf_counter() - mulai
 
-mulai = time.perf_counter()
-hasil = cari(engines, query, metode, top_k)
-lama = time.perf_counter() - mulai
-
-st.caption(f"{len(hasil)} dokumen teratas untuk \"{query}\" dengan {label} · {lama:.2f} detik")
-tampilkan_hasil(hasil, query, metode, key_prefix="cari")
+    st.caption(f"{len(hasil)} dokumen teratas untuk \"{query}\" dengan {label} · {lama:.2f} detik")
+    tampilkan_hasil(hasil, query, metode, key_prefix="cari")

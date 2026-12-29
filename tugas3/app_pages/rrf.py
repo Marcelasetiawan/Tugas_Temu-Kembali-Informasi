@@ -25,34 +25,33 @@ with st.container(key="card_rrf_query"):
 
 if not query:
     st.info("Ketik query untuk melihat hitungan RRF.", icon=":material/keyboard:")
-    st.stop()
+else:
+    hasil = hy.search_detail(query, top_k)
+    rows = []
+    for i, r in enumerate(hasil, start=1):
+        bm, sm = r["rank_bm25"], r["rank_semantic"]
+        rows.append({
+            "rank hybrid": i,
+            "doc_id": r["doc_id"],
+            "judul": engines.docs.loc[r["doc_id"], "title"],
+            "rank BM25": bm,
+            "nilai BM25": 1 / (k + bm) if bm else 0.0,
+            "rank Semantic": sm,
+            "nilai Semantic": 1 / (k + sm) if sm else 0.0,
+            "skor RRF": r["score"],
+        })
+    tabel = pd.DataFrame(rows)
 
-hasil = hy.search_detail(query, top_k)
-rows = []
-for i, r in enumerate(hasil, start=1):
-    bm, sm = r["rank_bm25"], r["rank_semantic"]
-    rows.append({
-        "rank hybrid": i,
-        "doc_id": r["doc_id"],
-        "judul": engines.docs.loc[r["doc_id"], "title"],
-        "rank BM25": bm,
-        "nilai BM25": 1 / (k + bm) if bm else 0.0,
-        "rank Semantic": sm,
-        "nilai Semantic": 1 / (k + sm) if sm else 0.0,
-        "skor RRF": r["score"],
-    })
-tabel = pd.DataFrame(rows)
+    with st.container(key="card_rrf_tabel"):
+        card_title("Hitungan per dokumen", f"nilai = 1/({k} + rank). Kosong di kolom rank berarti dokumen tidak masuk "
+                   f"{hy.depth} besar metode itu, jadi nilainya 0")
+        angka = {c: st.column_config.NumberColumn(format="%.5f") for c in ["nilai BM25", "nilai Semantic", "skor RRF"]}
+        angka["judul"] = st.column_config.TextColumn("judul", width="medium")
+        st.dataframe(tabel, hide_index=True, width="stretch", column_config=angka)
 
-with st.container(key="card_rrf_tabel"):
-    card_title("Hitungan per dokumen", f"nilai = 1/({k} + rank). Kosong di kolom rank berarti dokumen tidak masuk "
-               f"{hy.depth} besar metode itu, jadi nilainya 0")
-    angka = {c: st.column_config.NumberColumn(format="%.5f") for c in ["nilai BM25", "nilai Semantic", "skor RRF"]}
-    angka["judul"] = st.column_config.TextColumn("judul", width="medium")
-    st.dataframe(tabel, hide_index=True, width="stretch", column_config=angka)
-
-    a = tabel.iloc[0]
-    st.markdown(f"Contoh baris pertama, **{a['doc_id']}**: "
-                f"{a['nilai BM25']:.5f} + {a['nilai Semantic']:.5f} = **{a['skor RRF']:.5f}**")
-    naik = tabel[(tabel["rank BM25"].isna()) | (tabel["rank Semantic"].isna())]
-    if len(naik):
-        st.caption(f"{len(naik)} dokumen hanya ditemukan oleh salah satu metode, tetapi tetap masuk {top_k} besar.")
+        a = tabel.iloc[0]
+        st.markdown(f"Contoh baris pertama, **{a['doc_id']}**: "
+                    f"{a['nilai BM25']:.5f} + {a['nilai Semantic']:.5f} = **{a['skor RRF']:.5f}**")
+        naik = tabel[(tabel["rank BM25"].isna()) | (tabel["rank Semantic"].isna())]
+        if len(naik):
+            st.caption(f"{len(naik)} dokumen hanya ditemukan oleh salah satu metode, tetapi tetap masuk {top_k} besar.")

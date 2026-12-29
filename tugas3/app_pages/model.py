@@ -55,15 +55,17 @@ with kanan:
         card_title("Lihat chunk sebuah dokumen")
         docs = engines.docs
         pilihan = [f"{d} · {docs.loc[d, 'title']}" for d in pd.unique(sem.chunk_doc_ids)]
-        dipilih = st.selectbox("Dokumen", pilihan, key="model_doc")
-        idx = np.where(sem.chunk_doc_ids == dipilih.split(" · ")[0])[0]
-        st.caption(f"{len(idx)} chunk, baris {idx[0]} sampai {idx[-1]} di embeddings.npy")
-        nomor = st.radio("Chunk ke", list(range(1, len(idx) + 1)), horizontal=True, key="model_chunk")
-        st.write(sem.chunk_texts[idx[nomor - 1]])
+        dipilih = st.selectbox("Dokumen", pilihan, key="model_doc", index=None,
+                               placeholder="Pilih dokumen untuk melihat chunk-nya")
+        if dipilih is not None:
+            idx = np.where(sem.chunk_doc_ids == dipilih.split(" · ")[0])[0]
+            st.caption(f"{len(idx)} chunk, baris {idx[0]} sampai {idx[-1]} di embeddings.npy")
+            nomor = st.radio("Chunk ke", list(range(1, len(idx) + 1)), horizontal=True, key="model_chunk")
+            st.write(sem.chunk_texts[idx[nomor - 1]])
 
 with st.container(key="card_coba_vektor"):
     card_title("Coba ubah teks jadi vektor", "Teks diproses oleh model yang dimuat dari model_tersimpan/model")
-    teks = st.text_input("Teks", value="tari topeng dari Jawa Barat", key="model_teks").strip()
+    teks = st.text_input("Teks", key="model_teks", placeholder="contoh: tari topeng dari Jawa Barat").strip()
     if teks:
         vec = sem.encode([sem.query_prefix + teks])[0]
         with st.container(horizontal=True):
