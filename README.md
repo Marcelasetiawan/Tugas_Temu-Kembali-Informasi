@@ -8,7 +8,12 @@ Repository ini berisi Tugas 1 sampai Tugas 3 mata kuliah Temu Kembali Informasi.
 | Tugas 2 | Mesin pencari klasik | TF-IDF + cosine, BM25, Boolean retrieval, CLI, dan dashboard | folder utama repository |
 | Tugas 3 | Semantic Search dan Hybrid Search | Embedding e5-small, Hybrid RRF, evaluasi 26 query, dashboard Pustaka Budaya | folder `tugas3/` |
 
-Aplikasi Tugas 3 bisa dicoba langsung secara online di https://pustaka-budaya-tki.streamlit.app/
+Aplikasi Tugas 2 dan Tugas 3 bisa dicoba langsung secara online:
+
+| Aplikasi | Link |
+|---|---|
+| Tugas 2: Mesin Pencari Budaya | https://tugas2-mesin-pencari-budaya-tki.streamlit.app/ |
+| Tugas 3: Pustaka Budaya | https://pustaka-budaya-tki.streamlit.app/ |
 
 ## Daftar isi
 
@@ -50,6 +55,10 @@ Dataset bersih yang sama dipakai Tugas 2 dan Tugas 3 dengan nama `dataset_crawli
 Mesin pencari berbasis classical Information Retrieval untuk koleksi 516 artikel hasil Tugas 1.
 
 Metode ranking: **TF-IDF + Vector Space Model (cosine similarity)** dan **BM25** (k1 = 1,2; b = 0,75), ditambah Boolean retrieval sebagai pelengkap. Semua metode diimplementasikan sendiri dengan Python.
+
+Link aplikasi online: https://tugas2-mesin-pencari-budaya-tki.streamlit.app/
+
+Aplikasi di-deploy di Streamlit Community Cloud dengan main file `app.py` di folder utama. Kalau lama tidak dibuka, aplikasi akan tidur dan perlu dibangunkan dengan tombol "Yes, get this app back up".
 
 ### Alur sistem
 
@@ -205,6 +214,8 @@ dokumen (judul, skor, URL, dan snippet). Jika tidak ada dokumen yang cocok, prog
 ```
 
 #### 3. Mesin pencari versi web (dashboard Streamlit)
+
+Versi online bisa langsung dibuka di https://tugas2-mesin-pencari-budaya-tki.streamlit.app/ tanpa instalasi. Untuk menjalankan di komputer sendiri:
 
 ```bash
 streamlit run app.py
