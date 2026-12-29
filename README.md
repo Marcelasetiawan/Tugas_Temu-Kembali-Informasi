@@ -365,6 +365,8 @@ Semua angka di aplikasi dibaca dari `model_tersimpan/`, dataset, dan folder `eva
 
 Halaman pembuka yang ditulis dari sisi pengguna. Ada kotak cari langsung (query dibawa ke halaman Cari dokumen dengan metode Hybrid), contoh query yang bisa diklik, pintasan ke menu utama, alur pencarian dengan bahasa sederhana, artikel pilihan yang berganti setiap hari, jumlah artikel per kategori, grafik MAP tiap metode, dan tips memilih metode per jenis query. Angka teknis (jumlah chunk, dimensi vektor, model, parameter BM25 dan RRF) ada di bagian "Untuk yang penasaran: detail teknis".
 
+Tampilannya memakai warna batik sogan (coklat soga, merah bata, emas, nila) dengan pola kawung di latar. Logo dikelilingi gambar budaya yang bergerak pelan (topeng, kipas, angklung, gong, gunungan, kamboja), dan di atas footer setiap halaman ada barisan gambar budaya kecil.
+
 ![Dashboard](tugas3/docs/gambar/dashboard.jpg)
 
 #### 2. Dataset
